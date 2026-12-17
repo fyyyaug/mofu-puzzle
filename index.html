@@ -385,11 +385,50 @@ html[lang=en] .line:has([data-pref=lang]) .label{letter-spacing:-.035em}
 @container(max-width:11.599rem){
  html:not([lang=zh-CN]) .options .field{width:100%;min-width:0}
 }
+#flip[hidden]{display:none}
+#flip{background:linear-gradient(#fffbff,#efe0ff);border-color:#cca2dc;box-shadow:inset 0 2px white,0 4px #ba90c6,0 7px 8px #70488224}
+#tip{cursor:default;min-height:26px;line-height:1.25}
+#tip:disabled>*{opacity:1}
+#tip.learn{pointer-events:auto;cursor:pointer;width:fit-content;max-width:95%;inset-inline:0;margin:auto;padding:2px 9px;border-radius:20px;background:#fff0da;color:#86503f;min-height:clamp(30px,4.6dvh,44px);bottom:3.6%}
+#tip.learn b{display:grid;place-items:center;border-radius:50%;background:#a05d52;color:#fff;width:1.32em;height:1.32em;flex:none;font-size:.93em}
+#stage:not([data-mode="0"]) #board{height:62%;top:18%}
+#stage:not([data-mode="0"]) .deco{display:none}
+#reveal{margin:12px auto 0;padding:6px 16px;min-height:44px;border-radius:26px;background:#fff0bb;box-shadow:inset 0 0 0 2px #ebbb78;color:#904d2e}
+.collection{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));margin:16px auto;gap:14px}
+.secretCard{display:grid;grid-template-rows:86px 1fr auto;justify-items:center;grid-template-columns:minmax(0,1fr);gap:5px;border-radius:20px;border:2px solid #edc491;padding:10px 4px;background:#fff1ce;box-shadow:0 3px #daab75;--depth:3px}
+.secretCard>svg{height:78px;width:90%}
+.secretCard:disabled{background:#fff5e7;border-style:dashed}
+.secretCard strong{font-size:clamp(13px,3.4vw,16px)}
+.secretCard small{font-size:12px}
+.tile .gotStar{position:absolute;top:-8px;left:-4px;width:1.35em;height:1.35em;pointer-events:none}
+.tile .gotStar svg{width:100%;height:100%;filter:drop-shadow(0 1px 1px #ac694c55)}
+#total{--depth:3px}
+#actions.mirror{width:min(98%,850px);gap:clamp(5px,1.6vw,18px)}
+.mirror .ctrl{flex:1;min-width:0;padding:0 2px;font-size:clamp(14px,1.9vw,22px)}
+@media(max-width:860px),(max-height:520px){
+ #actions.mirror .ctrl{flex-flow:column;gap:2px;line-height:1.05;font-size:clamp(11px,3.2vw,15px);min-height:46px}
+ #actions.mirror .ctrl svg{width:1.34em;height:1.34em}
+}
+@media(max-height:520px) and (min-aspect-ratio:6/5){
+ #actions.mirror{display:grid;grid-template-columns:repeat(6,1fr);gap:6px 4px;width:100%}
+ #actions.mirror .ctrl{grid-column:span 2;font-size:10px;min-height:32px;height:10dvh}
+ #actions.mirror .ctrl:nth-last-child(-n+2){grid-column:span 3}
+ #game:has(.mirror) #tray{height:48dvh}
+ #tip.learn{font-size:11px;min-height:26px}
+}
+@media(max-width:360px){#tip.learn{font-size:11px}}
+.lobby #actions.mirror{display:none}
+.collection .secretCard{overflow-wrap:anywhere}
+@media(max-height:520px) and (min-aspect-ratio:6/5) and (max-width:780px){
+ #actions:not(.mirror){gap:3px;max-width:100%}
+ #actions:not(.mirror) .ctrl{flex:1 1 0;flex-direction:column;font-size:clamp(10px,1.75vw,12px);line-height:1;gap:1px;padding:0;min-height:36px}
+ #actions:not(.mirror) .ctrl svg{width:1.3em;height:1.3em}
+}
 </style></head>
 <body class="lobby">
 <div id="scene"></div>
 <div id="game">
-<header><button id="backHome" class="homeTag" aria-label="返回主页"></button><div id="total" class="homeTag"></div><nav>
+<header><button id="backHome" class="homeTag" aria-label="返回主页"></button><button id="total" class="homeTag"></button><nav>
 <button class="round" id="mute" aria-label="音效"></button>
 <button class="round" id="dress" aria-label="装扮" title="装扮"></button>
 <button class="round" id="gear" aria-label="设置" title="设置"></button>
@@ -411,11 +450,11 @@ html[lang=en] .line:has([data-pref=lang]) .label{letter-spacing:-.035em}
 <path d="M53 21Q53 17 60 16Q160 4 260 16Q267 17 267 21V54Q267 60 260 59Q160 49 60 59Q53 60 53 54Z" fill="none" stroke="#ffebd9" stroke-width="1.9" stroke-dasharray="5 4"/>
 </g><path fill="#fff4cd" d="M80 25q1 9 9 11-8 2-9 11-2-9-9-11 7-2 9-11m160 0q1 9 9 11-8 2-9 11-2-9-9-11 7-2 9-11"/></svg><b></b></div>
 <div class="status"><button id="levels"></button><span id="progress"></span></div>
-<svg id="board" role="group" aria-label="拼图轮廓"></svg><div id="tip" aria-live="polite"></div>
+<svg id="board" role="group" aria-label="拼图轮廓"></svg><button id="tip" aria-live="polite"></button>
 </section>
 <section id="tray" class="panel" aria-label="待拼的拼块"></section>
 </main>
-<div id="actions"><button class="ctrl" id="undo"></button><button class="ctrl" id="restart"></button><button class="ctrl" id="rotate"></button><button class="ctrl gold" id="hint"></button></div>
+<div id="actions"><button class="ctrl" id="undo"></button><button class="ctrl" id="restart"></button><button class="ctrl" id="rotate"></button><button class="ctrl" id="flip" hidden></button><button class="ctrl gold" id="hint"></button></div>
 </div>
 <svg id="float"></svg><div id="notice" role="status"></div>
 <dialog id="modal" aria-labelledby="modal-title"></dialog><dialog id="win" aria-labelledby="win-title"></dialog>
@@ -438,6 +477,7 @@ const heart=(c,s,w)=>path('M16 28C-9 13 8 -3 16 9C24 -3 41 13 16 28Z',c,s,w);
 function icon(key){
  const P=(d,c='none',s=ink,w=2.25)=>path(d,c,s,w);
  const icons={
+ flip:P('M16 3V29','none','#955588',2)+P('M12 7L2 23H12Z','#ff9bb3')+P('M20 7L30 23H20Z','#9ad8ff'),
  house:P('M6 14V27H13V19H19V27H26V14','#ffdb96')+P('M2 14L16 3L30 14L27 18L16 9L5 18Z','#ff91a4'),
  play:P('M8 6Q8 2 12 4L28 14Q31 16 28 18L12 28Q8 30 8 26Z','#fff9d7','#be5369',1.8),
  lock:P('M9 15V10A7 7 0 0 1 23 10V15','none','currentColor',3.5)+P('M5 16Q5 13 8 13H24Q27 13 27 16V26Q27 29 24 29H8Q5 29 5 26Z','currentColor','none')+P('M16 20V23','none','#fff',3),
@@ -577,6 +617,13 @@ if(!save.edition){
  if(save.pref.scene===0)save.pref.scene=7;
  save.edition=2
 }
+save.stars??={};
+if(save.edition===2){
+ for(const [n,run] of Object.entries(save.runs)){
+  if(+n>=20&&!run.legacy){if(run.at?.some(Boolean)&&!run.at.every(Boolean))run.classic=true;else delete save.runs[n]}
+ }
+ save.edition=3
+}
 let pref=save.pref,lv,parts,cells,grid,opts,blank,turn,at,stack,sel=-1,hint=null,drag=null,skin,offset,winTimer,msgTimer,ac,solution,legacy=false,clue=null;
 const H=50*Math.sqrt(3),key=([x,y])=>x+','+y;
 function verts([x,y]){let b=(x+y)&1;return [[x,y+b],[x+2,y+b],[x+1,y+1-b]]}
@@ -659,31 +706,153 @@ function plush(c,i){
  path(d,'none',skin===1?'#fff9ef55':'#fff9ef99',14)+
  g('translate(0 2)',path(inner,'none','#fffdfa88',5))+path(inner,'none',edge+'bb',3)+
  (skin===1?path(d,'none','#fffcf3',3.1,'stroke-dasharray="9 8"'):gloss(c))+
- face(c,i),'clip-path="url(#'+id+')"')
+ (c.icing?'':face(c,i)),'clip-path="url(#'+id+')"')
 }
 const idOf=(c)=>c.map(key).sort().join('|');
-function build(n,old=false){
- let pieces=(old?oldLevels:levels)[n][1];const target=pieces.flat(),set=new Set(target.map(key)),bit=new Map(target.map((p,j)=>[key(p),1n<<BigInt(j)]));
- let forms=pieces.map(c=>{let a=[c];for(let i=1;i<6;i++)a.push(rotate(a.at(-1)));return a});
- const moves=forms.map(a=>a.map((c,r)=>{
+const specials={"20":{"p":[[[-6,2],[-6,4],[-5,2],[-5,3],[-5,4],[-4,3],[-4,4],[-3,3],[-3,4]],[[2,1],[3,0],[3,1],[4,0],[4,1],[4,2],[5,0],[5,1]],[[-7,0],[-7,1],[-6,0],[-6,1],[-5,0],[-5,1],[-4,1],[-4,2],[-3,2]],[[1,2],[1,3],[1,4],[2,2],[2,3],[2,4],[3,2],[3,3],[3,4],[4,4]],[[-2,1],[-2,2],[-2,3],[-1,1],[-1,2],[-1,3],[0,1],[0,2],[0,3]]],"flip":[0]},"21":{"p":[[[-4,5],[-3,4],[-3,5],[-2,4],[-1,4],[0,4],[1,4],[1,5],[2,5]],[[-2,1],[-1,0],[-1,1],[0,0],[0,1],[1,0],[1,1],[2,0]],[[-3,6],[-2,5],[-2,6],[-1,5],[-1,6],[0,5],[0,6],[1,6]],[[-6,3],[-5,3],[-5,4],[-4,3],[-4,4],[-3,3],[-2,3],[-1,3]],[[0,3],[1,3],[2,3],[2,4],[3,2],[3,3],[3,4],[4,3]],[[-4,2],[-3,2],[-2,2],[-1,2],[0,2],[1,2],[2,1],[2,2],[3,1]]],"flip":[3]},"22":{"p":[[[-2,1],[-2,2],[-1,0],[-1,1],[-1,2],[0,1],[0,2],[1,2]],[[-3,6],[-3,7],[-2,5],[-2,6],[-2,7],[-1,6],[-1,7]],[[-5,4],[-5,5],[-4,3],[-4,4],[-4,5],[-4,6],[-3,4],[-3,5]],[[0,5],[0,6],[0,7],[1,5],[1,6],[1,7],[2,5],[2,6]],[[-3,2],[-3,3],[-2,3],[-2,4],[-1,3],[-1,4],[-1,5]],[[0,3],[0,4],[1,3],[1,4],[2,3],[2,4],[3,4],[3,5]]],"flip":[3]},"23":{"p":[[[3,4],[3,5],[4,3],[4,4],[4,5],[5,3],[5,4]],[[-5,2],[-4,2],[-4,3],[-3,2],[-3,3],[-2,3]],[[0,5],[0,6],[1,6],[1,7],[2,6],[2,7],[3,6]],[[-3,6],[-3,7],[-2,6],[-2,7],[-1,6]],[[0,3],[0,4],[1,3],[1,4],[1,5],[2,4],[2,5]],[[-4,4],[-4,5],[-3,4],[-3,5],[-2,4],[-2,5],[-1,4],[-1,5]],[[-6,1],[-5,0],[-5,1],[-4,0],[-4,1],[-3,0],[-3,1],[-2,1]]],"flip":[1,2]},"24":{"p":[[[-3,5],[-2,5],[-2,6],[-1,5],[-1,6],[0,5],[0,6],[1,5]],[[1,4],[2,3],[2,4],[3,3],[3,4],[3,5],[4,3],[4,4],[5,3]],[[0,7],[1,6],[1,7],[2,5],[2,6],[2,7],[2,8],[3,7],[3,8]],[[-7,3],[-6,3],[-6,4],[-5,3],[-5,4],[-5,5],[-4,3],[-4,4],[-3,4]],[[-5,7],[-5,8],[-4,5],[-4,6],[-4,7],[-4,8],[-3,6],[-3,7],[-2,7]],[[-3,2],[-3,3],[-2,3],[-2,4],[-1,3],[-1,4],[0,3],[0,4]],[[-2,1],[-2,2],[-1,0],[-1,1],[-1,2],[0,1],[0,2],[1,2],[1,3]]],"flip":[1,2]},"25":{"p":[[[-7,5],[-6,4],[-6,5],[-5,4],[-5,5],[-4,5]],[[-3,4],[-3,5],[-2,4],[-2,5],[-2,6],[-1,4],[-1,5]],[[-4,8],[-3,8],[-2,7],[-2,8],[-1,6],[-1,7],[-1,8]],[[0,5],[1,5],[2,5],[3,5],[4,5],[5,5]],[[-1,2],[-1,3],[0,2],[0,3],[1,2],[1,3],[2,2]],[[-3,1],[-2,1],[-2,2],[-1,0],[-1,1],[0,1],[1,1]],[[0,4],[1,4],[2,3],[2,4],[3,3],[3,4],[4,4]],[[-5,3],[-4,2],[-4,3],[-4,4],[-3,2],[-3,3],[-2,3]]],"flip":[2,3]},"26":{"p":[[[-5,4],[-5,5],[-4,4],[-4,5],[-4,6],[-3,4],[-3,5]],[[1,4],[1,5],[2,4],[2,5],[2,6],[3,4],[3,5]],[[-1,4],[0,3],[0,4],[1,3],[2,3]],[[-4,3],[-3,3],[-2,3],[-2,4],[-1,3]],[[-4,1],[-4,2],[-3,0],[-3,1],[-3,2],[-2,2]],[[-3,6],[-3,7],[-2,5],[-2,6],[-2,7],[-1,6],[-1,7]],[[-1,5],[0,5],[0,6],[0,7],[1,6],[1,7]],[[0,2],[1,0],[1,1],[1,2],[2,1],[2,2]]],"flip":[2,4,6]},"27":{"p":[[[-6,4],[-5,4],[-5,5],[-4,5],[-4,6],[-3,5],[-3,6]],[[1,5],[1,6],[2,5],[2,6],[3,5],[3,6],[4,5]],[[-2,5],[-2,6],[-1,4],[-1,5],[-1,6],[0,5],[0,6]],[[-1,2],[-1,3],[0,1],[0,2],[1,1],[1,2],[2,2]],[[-3,1],[-2,0],[-2,1],[-2,2],[-1,0],[-1,1],[0,0]],[[3,2],[3,3],[3,4],[4,3],[4,4],[5,3],[5,4]],[[-4,3],[-4,4],[-3,3],[-3,4],[-2,3],[-2,4]],[[-7,3],[-6,2],[-6,3],[-5,2],[-5,3],[-4,2],[-3,2]],[[0,3],[0,4],[1,3],[1,4],[2,3],[2,4]]],"flip":[0,1,3]},"28":{"p":[[[-3,0],[-3,1],[-3,2],[-2,0],[-2,1],[-2,2],[-1,0],[-1,1]],[[1,0],[2,0],[3,0],[3,1],[4,0],[5,0],[5,1]],[[-4,3],[-4,4],[-3,3],[-3,4],[-2,3],[-2,4],[-1,4]],[[-1,2],[0,1],[0,2],[1,1],[1,2],[2,1],[2,2]],[[-5,0],[-5,1],[-5,2],[-5,3],[-4,0],[-4,1],[-4,2]],[[3,2],[3,3],[4,1],[4,2],[4,3],[5,2],[5,3]],[[-1,6],[-1,7],[0,6],[0,7],[0,8],[1,6],[1,7]],[[2,3],[2,4],[2,5],[2,6],[3,4],[3,5],[4,4]],[[-3,5],[-2,5],[-2,6],[-1,5],[0,5],[1,4],[1,5]]],"flip":[0,1,4]},"29":{"p":[[[-7,2],[-6,1],[-6,2],[-5,2],[-4,2],[-3,2]],[[-4,7],[-3,6],[-3,7],[-2,6],[-2,7],[-1,6],[-1,7]],[[-4,5],[-3,5],[-2,5],[-1,5],[0,5],[1,5],[2,5]],[[-5,0],[-5,1],[-4,0],[-4,1],[-3,0],[-3,1],[-2,0]],[[0,6],[0,7],[1,6],[1,7],[2,7]],[[-2,1],[-2,2],[-1,1],[-1,2],[0,1],[0,2]],[[0,0],[1,0],[1,1],[2,0],[2,1],[3,0],[3,1]],[[-6,3],[-5,3],[-5,4],[-4,3],[-4,4],[-3,3],[-3,4]],[[1,2],[1,3],[2,2],[3,2],[4,1],[4,2],[5,2]],[[1,4],[2,3],[2,4],[3,3],[3,4],[4,3]]],"flip":[0,4,7,8]},"30":{"p":[[[7,2],[7,3],[8,1],[8,2],[8,3],[8,4],[9,2],[9,3]],[[-3,3],[-2,3],[-1,2],[-1,3],[0,2],[0,3],[1,2],[1,3]],[[5,0],[5,1],[6,0],[6,1],[6,2],[7,0],[7,1]],[[9,0],[9,1],[10,0],[10,1],[10,2],[11,0],[11,1]],[[-4,1],[-4,2],[-3,0],[-3,1],[-3,2],[-2,1],[-2,2]],[[-1,1],[0,1],[1,0],[1,1],[2,1],[2,2]]],"duo":[0,1]},"31":{"p":[[[7,0],[7,1],[8,0],[9,0],[10,0]],[[8,1],[8,2],[9,1],[9,2],[10,1],[10,2],[11,1]],[[-5,3],[-4,3],[-4,4],[-3,3],[-3,4],[-2,3],[-2,4],[-1,4]],[[-3,2],[-2,1],[-2,2],[-1,0],[-1,1],[-1,2],[0,1],[0,2]],[[12,0],[12,1],[12,2],[13,0],[13,1],[13,2]],[[6,1],[6,2],[7,2],[7,3],[8,3],[9,3]],[[-1,3],[0,3],[0,4],[1,2],[1,3],[1,4],[2,3],[2,4],[3,3]]],"duo":[5,3]},"32":{"p":[[[10,2],[11,2],[12,1],[12,2],[13,1],[14,0],[14,1],[15,0],[15,1],[16,0],[16,1]],[[0,2],[0,3],[1,2],[1,3],[2,2],[2,3],[3,3]],[[6,6],[7,5],[7,6],[8,4],[8,5],[8,6],[9,4],[9,5],[10,4],[10,5],[11,4],[11,5]],[[9,3],[10,3],[11,3],[12,3],[12,4],[13,2],[13,3],[13,4],[14,2],[14,3],[15,2]],[[-3,1],[-2,0],[-2,1],[-1,0],[-1,1],[0,0],[0,1],[1,1]],[[-3,5],[-2,4],[-2,5],[-1,4],[-1,5],[0,4],[0,5],[1,5]],[[-5,3],[-4,2],[-4,3],[-3,2],[-3,3],[-2,2],[-2,3],[-1,2],[-1,3]]],"duo":[13,16]},"33":{"p":[[[7,0],[7,1],[7,2],[8,1],[8,2]],[[-5,0],[-4,0],[-3,0],[-3,1],[-2,1]],[[11,0],[11,1],[12,1],[12,2],[12,3],[13,2],[13,3],[14,3]],[[14,1],[14,2],[15,0],[15,1],[15,2]],[[1,2],[2,1],[2,2],[3,0],[3,1],[3,2]],[[-1,1],[0,1],[1,0],[1,1],[2,0]],[[8,3],[9,2],[9,3],[10,1],[10,2],[10,3],[11,2],[11,3]],[[-5,1],[-5,2],[-4,1],[-4,2],[-3,2]]],"duo":[4,7]},"34":{"p":[[[0,1],[0,2],[1,1],[1,2],[1,3],[2,2]],[[10,0],[11,0],[11,1],[12,0],[12,1],[12,2],[13,1]],[[-2,3],[-2,4],[-1,3],[-1,4],[-1,5],[0,3],[0,4]],[[5,1],[6,0],[6,1],[6,2],[7,0],[7,1],[7,2],[8,0]],[[8,1],[8,2],[9,1],[9,2],[10,1],[10,2],[11,2],[11,3]],[[-4,2],[-3,2],[-3,3],[-2,2],[-1,2]],[[-3,1],[-2,0],[-2,1],[-1,0],[-1,1],[0,0]],[[7,3],[8,3],[8,4],[9,3],[9,4],[9,5],[10,3],[10,4]]],"duo":[6,12]},"35":{"p":[[[8,-1],[9,-2],[9,-1],[10,-1],[10,0],[11,0]],[[-2,2],[-1,2],[-1,3],[0,1],[0,2],[1,1]],[[10,1],[10,2],[11,1],[11,2],[12,1],[12,2]],[[-3,1],[-2,0],[-2,1],[-1,0],[-1,1],[0,0]],[[6,1],[7,0],[7,1],[8,0],[8,1],[9,0],[9,1]],[[-5,3],[-4,2],[-4,3],[-3,2],[-3,3],[-2,3]],[[8,4],[9,4],[9,5],[10,3],[10,4],[11,3]],[[6,2],[7,2],[7,3],[8,2],[8,3],[9,2],[9,3]],[[0,3],[1,2],[1,3],[2,2],[2,3],[3,3]]],"duo":[2,9]},"36":{"p":[[[15,4],[16,3],[16,4],[17,2],[17,3],[17,4],[18,3],[19,3],[20,3]],[[10,5],[11,4],[11,5],[11,6],[12,4],[12,5],[12,6],[13,4],[13,5],[14,5]],[[-4,2],[-3,2],[-3,3],[-2,3],[-2,4],[-1,4],[-1,5]],[[9,2],[9,3],[10,2],[10,3],[10,4],[11,2],[11,3],[12,2],[12,3]],[[1,4],[1,5],[2,4],[2,5],[3,4],[3,5],[4,5]],[[-6,1],[-5,0],[-5,1],[-4,0],[-4,1],[-3,0],[-3,1]],[[8,0],[8,1],[9,0],[9,1],[10,0],[10,1],[11,0],[11,1],[12,1]],[[13,1],[13,2],[13,3],[14,1],[14,2],[14,3],[14,4],[15,2],[15,3],[16,2]],[[0,5],[0,6],[1,6],[1,7],[2,6],[2,7],[3,6]]],"duo":[8,19]},"37":{"p":[[[6,3],[7,2],[7,3],[8,1],[8,2],[8,3],[9,2],[9,3]],[[10,5],[11,4],[11,5],[12,4],[12,5],[13,4],[13,5]],[[9,0],[9,1],[10,-1],[10,0],[10,1],[11,0],[11,1],[12,1]],[[-1,1],[0,1],[0,2],[1,2],[1,3],[2,2],[2,3],[3,2]],[[-3,4],[-2,3],[-2,4],[-1,3],[-1,4],[0,3],[0,4],[1,4]],[[7,4],[7,5],[8,4],[8,5],[9,4],[9,5],[10,3],[10,4]],[[-5,2],[-4,2],[-4,3],[-3,2],[-3,3],[-2,2],[-1,2]],[[-5,0],[-5,1],[-4,0],[-4,1],[-3,0],[-3,1],[-2,1]],[[10,2],[11,2],[11,3],[12,2],[12,3],[13,2],[13,3],[14,3]],[[1,0],[1,1],[2,0],[2,1],[3,0],[3,1]]],"duo":[15,17]},"38":{"p":[[[9,2],[9,3],[10,3],[10,4],[11,3],[11,4],[12,3],[12,4]],[[13,3],[13,4],[14,3],[14,4],[15,2],[15,3],[16,2],[16,3]],[[10,1],[10,2],[11,0],[11,1],[12,0],[13,0],[14,0]],[[-7,0],[-7,1],[-6,0],[-6,1],[-5,0],[-5,1],[-4,1]],[[17,1],[17,2],[17,3],[18,0],[18,1],[18,2],[19,0],[19,1]],[[-4,2],[-3,2],[-3,3],[-2,1],[-2,2],[-2,3],[-1,1]],[[1,4],[2,2],[2,3],[2,4],[3,2],[3,3],[3,4],[4,4]],[[11,2],[12,1],[12,2],[13,1],[13,2],[14,1],[14,2],[15,1]],[[-6,2],[-6,4],[-5,2],[-5,3],[-5,4],[-4,3],[-4,4],[-3,4]],[[2,1],[3,0],[3,1],[4,0],[4,1],[4,2],[5,0],[5,1]],[[-1,2],[-1,3],[0,1],[0,2],[0,3],[1,2],[1,3]]],"duo":[20,14]},"39":{"p":[[[14,7],[15,6],[15,7],[16,5],[16,6],[16,7],[16,8],[17,5],[17,7],[17,8]],[[9,7],[9,8],[10,7],[10,8],[11,6],[11,7],[12,6],[12,7],[13,6],[14,6]],[[14,5],[15,4],[15,5],[16,3],[16,4],[17,3],[17,4],[18,3],[18,4],[19,3]],[[0,2],[1,0],[1,1],[1,2],[1,3],[2,1],[2,2],[2,3]],[[-3,6],[-3,7],[-2,6],[-2,7],[-1,6],[-1,7],[0,7],[1,7]],[[10,5],[10,6],[11,4],[11,5],[12,3],[12,4],[12,5],[13,4],[13,5],[14,4]],[[-4,1],[-4,2],[-4,3],[-3,0],[-3,1],[-3,2],[-3,3],[-2,2]],[[0,5],[0,6],[1,4],[1,5],[1,6],[2,4],[2,5],[2,6],[3,4],[3,5]],[[12,1],[12,2],[13,0],[13,1],[13,2],[13,3],[14,1],[14,2],[14,3],[15,2],[15,3]],[[-2,3],[-2,4],[-1,3],[-1,4],[-1,5],[0,3],[0,4]],[[7,3],[8,3],[8,4],[9,3],[9,4],[9,5],[10,3],[10,4],[11,2],[11,3]],[[-5,4],[-5,5],[-4,4],[-4,5],[-4,6],[-3,4],[-3,5],[-2,5]]],"duo":[26,24]},"40":{"p":[[[-3,7],[-3,8],[-2,7],[-2,8],[-2,9],[-2,10],[-1,8],[-1,9],[-1,10],[0,8],[0,9],[0,10]],[[-2,1],[-2,2],[-1,0],[-1,1],[-1,2],[0,1],[0,2],[1,2],[1,3],[1,4],[2,3],[2,4]],[[1,8],[2,7],[2,8],[2,9],[3,7],[3,8],[3,9],[4,7],[4,8],[4,9],[5,8],[5,9]],[[-7,8],[-7,9],[-6,7],[-6,8],[-6,9],[-5,6],[-5,7],[-5,8],[-5,9],[-4,7],[-4,8],[-4,9]],[[-1,5],[-1,6],[-1,7],[0,5],[0,6],[0,7],[1,5],[1,6],[1,7],[2,5],[2,6],[3,6]],[[-4,3],[-4,4],[-4,5],[-4,6],[-3,2],[-3,3],[-3,4],[-3,5],[-3,6],[-2,5],[-2,6]]],"pipes":[[null,[8,5,4,7,6,9],[1,8]],[[1,5],[9,11,10,8,7,6,4,1],[-3,2]],[[0,8],[0,2,1,4],[3,6]],[[-4,6],[5,6,2,3,7,8,11],null],[[3,7],[11,10,9,6],[1,4]],[[-2,2],[4,5,0,1,6,7,2,3],[-5,6]]]},"41":{"p":[[[-6,6],[-5,6],[-5,7],[-4,6],[-4,7],[-3,6],[-3,7],[-2,6],[-2,7],[-2,8],[-1,6],[-1,7],[-1,8],[0,8]],[[-8,2],[-7,2],[-7,3],[-6,2],[-6,3],[-6,4],[-5,2],[-5,3],[-4,3],[-3,3],[-2,3],[-2,4],[-1,3],[0,3]],[[0,9],[1,8],[1,9],[1,10],[2,8],[2,9],[2,10],[3,8],[3,9],[4,7],[4,8],[5,7],[5,8],[6,8]],[[-5,1],[-4,0],[-4,1],[-4,2],[-3,0],[-3,1],[-3,2],[-2,1],[-2,2],[-1,2],[0,1],[0,2],[1,0],[1,1],[2,0]],[[1,2],[1,3],[2,1],[2,2],[2,3],[3,1],[3,2],[3,3],[4,2],[4,3],[4,4],[5,2],[5,3],[6,2]],[[-8,8],[-7,7],[-7,8],[-6,7],[-6,8],[-5,8],[-5,9],[-4,8],[-4,9],[-4,10],[-3,8],[-3,9],[-3,10],[-2,9]],[[-2,5],[-1,4],[-1,5],[0,4],[0,5],[0,6],[0,7],[1,6],[1,7],[2,6],[2,7],[3,6],[3,7],[4,6]]],"pipes":[[[1,8],[13,12,9,8,6,4,2],[-6,7]],[[1,3],[13,12,10,11],[-1,4]],[[3,7],[9,10,7,4,1],[0,8]],[null,[1,4,5,7,8,9,11],[1,2]],[[0,2],[0,1],[0,3]],[[-5,7],[3,4,5,6,8,9,12],null],[[-2,4],[1,2,4,5,7,9,11,12],[4,7]]]},"42":{"p":[[[-7,2],[-7,3],[-6,1],[-6,2],[-6,3],[-6,4],[-5,1],[-5,2],[-5,3],[-4,2],[-4,3]],[[-8,8],[-7,7],[-7,8],[-6,7],[-6,8],[-5,7],[-5,8],[-4,7],[-4,8],[-3,7],[-3,8],[-2,7]],[[1,2],[1,3],[2,2],[2,3],[3,1],[3,2],[3,3],[4,1],[4,2],[4,3],[5,2],[5,3]],[[-2,5],[-2,6],[-1,4],[-1,5],[-1,6],[0,3],[0,4],[0,5],[0,6],[1,4],[1,5]],[[1,6],[2,4],[2,5],[2,6],[3,4],[3,5],[3,6],[4,4],[4,5],[4,6]],[[0,7],[1,7],[1,8],[2,7],[2,8],[3,7],[3,8],[4,7],[4,8],[5,7],[5,8],[6,8]],[[-6,5],[-6,6],[-5,4],[-5,5],[-5,6],[-4,4],[-4,5],[-4,6],[-3,4],[-3,5],[-3,6]],[[-3,2],[-3,3],[-2,1],[-2,2],[-2,3],[-2,4],[-1,0],[-1,1],[-1,2],[-1,3],[0,1],[0,2]]],"pipes":[[[-5,4],[5,4,8,7,9],[-3,2]],[null,[0,2,4,6,8,7,9],[-3,6]],[[0,2],[0,1],[0,3]],[[1,3],[5,6,9],[2,4]],[[1,4],[1,4,5,2,3,0],[1,7]],[[1,6],[1,3,5,7,8,10,11],null],[[-3,7],[10,7,6,3,2],[-6,4]],[[-4,2],[0,3,8,11],[1,2]]]},"43":{"p":[[[-4,2],[-3,2],[-3,3],[-2,1],[-2,2],[-1,1],[-1,2]],[[-5,8],[-4,7],[-4,8],[-4,9],[-3,8],[-3,9],[-2,8],[-2,9]],[[-2,3],[-2,4],[-1,3],[-1,4],[-1,5],[0,3],[0,4]],[[-6,1],[-5,0],[-5,1],[-4,0],[-4,1],[-3,0],[-3,1],[-2,0]],[[4,4],[4,5],[4,6],[5,4],[5,5],[5,6],[6,4],[6,5]],[[-6,7],[-5,6],[-5,7],[-4,5],[-4,6],[-3,4],[-3,5],[-2,5]],[[-1,8],[-1,9],[0,8],[0,9],[1,8],[1,9],[2,9]],[[0,5],[0,6],[1,5],[1,6],[2,5],[2,6],[3,5]],[[0,7],[1,7],[2,7],[2,8],[3,6],[3,7],[3,8],[4,7]]],"pipes":[[[-3,1],[3,4,6],[-1,3]],[[-5,7],[1,2,4,5,7],[-1,9]],[[-1,2],[2,0,1,3,4],[-2,5]],[null,[1,3,5,6],[-2,1]],[[3,6],[2,1],[3,5]],[[-1,5],[7,6,3,4,1,2],[-4,7]],[[-2,9],[1,3,5,4],[2,8]],[[4,5],[6,4,2,0,1],null],[[1,8],[3,2,5,4],[4,6]]]},"44":{"p":[[[-6,1],[-6,2],[-5,1],[-5,2],[-5,3],[-4,2],[-4,3],[-3,2],[-3,3],[-2,3]],[[2,7],[2,8],[3,7],[3,8],[3,9],[4,7],[4,8],[4,9],[5,7]],[[2,2],[3,1],[3,2],[3,3],[3,4],[4,1],[4,2],[4,3],[4,4],[5,3]],[[-1,2],[-1,3],[0,2],[0,3],[0,4],[1,2],[1,3],[1,4],[2,3],[2,4]],[[-3,1],[-2,0],[-2,1],[-2,2],[-1,0],[-1,1],[0,0],[0,1],[1,1]],[[-2,9],[-2,10],[-1,8],[-1,9],[-1,10],[0,8],[0,9],[0,10],[1,8],[1,9]],[[-1,7],[0,7],[1,5],[1,6],[1,7],[2,5],[2,6],[3,5],[3,6],[4,6]],[[-7,7],[-6,7],[-6,8],[-6,9],[-5,8],[-5,9],[-4,8],[-3,8],[-3,9],[-2,8]],[[-6,6],[-5,6],[-5,7],[-4,5],[-4,6],[-4,7],[-3,6],[-3,7],[-2,7]],[[-7,3],[-6,3],[-6,4],[-5,4],[-5,5],[-4,4],[-3,4],[-3,5],[-2,4],[-1,4]]],"pipes":[[null,[2,0,1,3,5,7],[-2,2]],[[3,6],[2,0,1],[1,8]],[[2,4],[4],[3,5]],[[-2,2],[0,2,5,6,8,9],[3,4]],[[-3,2],[3],[-1,2]],[[2,8],[8,5,2,3,0],[-3,9]],[[3,4],[7,5,6,8],[3,7]],[[-2,9],[8,7,6,4,2,1],[-5,7]],[[-6,7],[2,1,4,3],[-5,5]],[[-4,5],[4,3,5,6,8,9],null]]},"45":{"p":[[[-5,7],[-5,8],[-4,5],[-4,6],[-4,7],[-4,8],[-3,6],[-3,7],[-3,8],[-2,7]],[[-6,1],[-6,2],[-6,3],[-5,0],[-5,1],[-5,2],[-5,3],[-4,0],[-4,1],[-4,2],[-3,1]],[[3,6],[4,6],[4,7],[4,8],[5,6],[5,7],[5,8],[6,6],[6,7]],[[-4,9],[-3,9],[-2,8],[-2,9],[-1,8],[-1,9],[0,8],[0,9],[1,9],[2,9],[3,9],[4,9]],[[-3,5],[-2,5],[-2,6],[-1,4],[-1,5],[-1,6],[-1,7],[0,4],[0,5],[0,6],[1,4],[1,5],[2,4],[3,4]],[[-5,4],[-4,4],[-3,2],[-3,3],[-3,4],[-2,2],[-2,3],[-2,4],[-1,2],[-1,3],[0,2],[0,3],[1,2],[1,3]]],"axis":-1,"links":[0,1]},"46":{"p":[[[-7,4],[-6,3],[-6,4],[-5,3],[-5,4],[-5,5],[-4,3],[-4,4],[-4,5],[-3,3],[-2,3]],[[-4,6],[-3,4],[-3,5],[-3,6],[-2,4],[-2,5],[-2,6],[-2,7],[-1,6],[-1,7],[0,6],[0,7],[1,6],[2,6]],[[-6,6],[-6,7],[-5,6],[-5,7],[-5,8],[-4,7],[-4,8],[-3,7],[-3,8],[-2,8]],[[-4,9],[-3,9],[-3,10],[-2,9],[-2,10],[-1,8],[-1,9],[-1,10],[0,9],[0,10],[1,9],[1,10],[2,9]],[[-5,2],[-4,1],[-4,2],[-3,0],[-3,1],[-3,2],[-2,0],[-2,1],[-2,2],[-1,0],[-1,1]],[[-1,2],[-1,3],[0,0],[0,1],[0,2],[1,0],[1,1],[1,2],[2,1],[2,2],[3,2]],[[-9,5],[-8,5],[-8,6],[-7,5],[-7,6],[-6,5]]],"axis":-1,"links":[2,0,6]},"47":{"p":[[[-3,0],[-3,1],[-2,0],[-2,1],[-2,2],[-1,0],[-1,1]],[[-2,3],[-2,4],[-1,2],[-1,3],[0,2],[0,3],[1,2],[1,3]],[[4,2],[5,1],[5,2],[5,3],[6,0],[6,1],[6,2],[6,3],[7,0],[7,1]],[[-5,7],[-4,7],[-3,6],[-3,7],[-2,5],[-2,6],[-2,7],[-1,6],[-1,7],[0,7],[1,7]],[[-8,3],[-8,4],[-7,4],[-7,5],[-6,3],[-6,4],[-6,5],[-6,6]],[[-5,4],[-5,5],[-5,6],[-4,4],[-4,5],[-4,6],[-3,4],[-3,5]],[[4,5],[5,4],[5,5],[5,6],[6,4],[6,5],[6,6],[6,7],[7,6],[7,7]],[[-7,2],[-7,3],[-6,1],[-6,2],[-5,0],[-5,1],[-4,0],[-4,1]]],"axis":-2,"links":[7,5,4]},"48":{"p":[[[-7,6],[-7,7],[-6,5],[-6,6],[-6,7],[-5,4],[-5,5]],[[-5,6],[-5,7],[-4,4],[-4,5],[-4,6],[-3,4],[-3,5]],[[-2,0],[-2,1],[-1,0],[-1,1],[0,0],[0,1]],[[1,4],[1,5],[2,4],[2,5],[2,6],[3,6],[3,7]],[[-7,1],[-7,2],[-6,1],[-6,2],[-5,1]],[[-6,3],[-5,2],[-5,3],[-4,2],[-4,3]],[[-2,7],[-2,8],[-1,6],[-1,7],[-1,8],[0,7],[0,8]],[[-3,2],[-3,3],[-2,2],[-1,2],[0,2],[1,2],[1,3]],[[-3,6],[-2,5],[-2,6],[-1,5],[0,5],[0,6],[1,6]]],"axis":-1,"links":[0,4,5]},"49":{"p":[[[-4,3],[-4,4],[-3,2],[-3,3],[-2,2],[-2,3],[-2,4],[-1,4],[0,4]],[[-8,3],[-8,4],[-7,2],[-7,3],[-7,4],[-6,3],[-6,4]],[[4,0],[4,1],[5,0],[5,1],[6,1]],[[-6,8],[-5,8],[-4,7],[-4,8],[-3,6],[-3,7],[-3,8],[-2,7],[-2,8]],[[-7,5],[-6,5],[-6,6],[-5,4],[-5,5],[-5,6],[-5,7],[-4,5],[-4,6]],[[-6,2],[-5,0],[-5,1],[-5,2],[-5,3],[-4,0],[-4,1],[-4,2],[-3,1]],[[-1,2],[-1,3],[0,2],[0,3],[1,2],[1,3],[2,3],[2,4]],[[-8,1],[-7,0],[-7,1],[-6,0],[-6,1]],[[-1,8],[-1,9],[0,9],[0,10],[1,9],[1,10],[2,9],[2,10],[3,9],[3,10],[4,9],[4,10],[5,9]],[[-7,9],[-6,9],[-6,10],[-5,9],[-5,10],[-4,9],[-4,10],[-3,9],[-3,10],[-2,9],[-2,10],[-1,10]]],"axis":-1,"links":[3,4,5,1]}};
+const duos=['猫与心','帆与鱼','蘑菇与叶','皇冠丝带','甜点派对','山与风筝','飞行日记','小熊之家','蟹与鲸','兔与海星'];
+const mirror=(c,a=0)=>c.map(([x,y])=>[2*a-x,y]);
+const twins=(p,a=-1)=>[...p,...p.map(c=>mirror(c,a))];
+const secrets={
+ 1:['飞翔的心',[1,2],twins([[[-4,1],[-5,1],[-6,1],[-7,1],[-6,0],[-7,0],[-8,0]],[[-4,2],[-5,2],[-6,2],[-5,3]]],0)],
+ 4:['礼物丝带',[-3,0],twins([[[-3,3],[-2,3],[-2,4],[-3,4],[-4,4],[-5,4]],[[-4,5],[-5,5],[-6,5],[-7,5]]])],
+ 10:['糖果灯笼',[0,2],[[[-2,-1],[-1,-1],[0,-1],[-1,-2],[-2,-2]],[[0,-2],[1,-2],[2,-2],[2,-1],[1,-1]], ...twins([[[-2,4],[-3,4],[-3,5],[-4,5],[-5,5]]])]],
+ 13:['蘑菇花园',[3,3],twins([[[-4,5],[-5,5],[-6,5],[-7,5],[-6,4],[-7,4],[-8,4]],[[-5,6],[-6,6],[-7,6],[-8,6]]])]
+};
+let special=null,bonus=false,classic=false,found=false;
+const modeOf=n=>n<10?0:n<20?1:n<30?2:n<40?3:n<45?4:5;
+const modeNames=['基础拼图','旋转拼块','镜面翻转','双重拼图','糖霜连线','影子联动'];
+const center=([x,y])=>[(x+1)*50,(y+((x+y)&1?2:1)/3)*H];
+const stepTurn=(r)=>r-r%6+(r+1)%6;
+const flipTurn=r=>(r<6?6:0)+(6-r%6)%6;
+const rotateBy=(c,r)=>{for(let i=0;i<r;i++)c=rotate(c);return c};
+function build(n,old=false,classicRun=false,extra=false){
+ const spec=old||classicRun||extra?null:specials[n];
+ const pieces=extra?secrets[n][2]:spec?.p||(old?oldLevels:levels)[n][1];
+ const paired=i=>!!spec?.links?.includes(i);
+ const target=pieces.flatMap((p,i)=>paired(i)?p.concat(mirror(p,spec.axis)):p);
+ const set=new Set(target.map(key)),bit=new Map(target.map((p,j)=>[key(p),1n<<BigInt(j)]));
+ const forms=pieces.map(c=>Array.from({length:spec?.flip?12:6},(_,r)=>rotateBy(r>=6?mirror(c):c,r%6)));
+ const moves=forms.map((a,i)=>a.map((c,r)=>{
   if(n<10&&r)return [];
-  let out=[];
-  for(let [u,v]of target){
-   let x=u-c[0][0],y=v-c[0][1];if((x+y)&1)continue;
-   let q=c.map(([a,b])=>[x+a,y+b]);
-   if(q.every(p=>set.has(key(p)))) out.push({c:q,...bounds(q),r,id:idOf(q),mask:q.reduce((s,p)=>s|bit.get(key(p)),0n),home:!r&&!x&&!y})
+  const pipe=spec?.pipes?.[i];
+  const sockets=pipe?[pipe[0],pipe[2]].map(q=>q&&rotateBy([q],r)[0]):null;
+  const endCells=pipe?[pipe[1][0],pipe[1].at(-1)]:null;
+  if(pipe)c.icing={indices:pipe[1],sockets};
+  const out=[];
+  for(const [u,v] of target){
+   const dx=u-c[0][0],dy=v-c[0][1];if((dx+dy)&1)continue;
+   const shift=([x,y])=>[x+dx,y+dy];
+   const q=c.map(shift);
+   if(!q.every(p=>set.has(key(p))))continue;
+   const shadow=paired(i)?mirror(q,spec.axis):null;
+   if(shadow&&(!shadow.every(p=>set.has(key(p)))||new Set(q.concat(shadow).map(key)).size<2*q.length))continue;
+   const area=shadow?q.concat(shadow):q;
+   const ports=[];
+   if(pipe){
+    const ends=sockets.map(p=>p&&shift(p));
+    if(ends.some(p=>p&&!set.has(key(p))))continue;
+    q.icing={indices:pipe[1],sockets:ends};
+    ends.forEach((p,j)=>{if(p)ports.push({from:key(q[endCells[j]]),to:key(p),bit:bit.get(key(p))})})
+   }
+   out.push({c:q,area,shadow,ports,...bounds(q),r,id:idOf(q)+(pipe?'@'+r:''),mask:area.reduce((s,p)=>s|bit.get(key(p)),0n),home:!r&&!dx&&!dy})
   }
   return out.sort((a,b)=>b.home-a.home)
  }));
- return {forms,moves,target}
+ return {forms,moves,target,spec}
 }
-function conflict(i,m){return at.some((v,j)=>i!==j&&v&&!!(v.mask&m.mask))}
+// A port may face an empty cell, but never a filled cell without its matching edge.
+function icingOK(placed){
+ const parent=placed.map((_,i)=>i);
+ const root=i=>parent[i]===i?i:root(parent[i]);
+ for(let i=0;i<placed.length;i++)if(placed[i])for(const port of placed[i].ports){
+  const j=placed.findIndex(m=>m&&(m.mask&port.bit));
+  if(j<0)continue;
+  if(!placed[j].ports.some(p=>p.to===port.from&&p.from===port.to))return false;
+  if(j>i){
+   const a=root(i),b=root(j);if(a===b)return false;parent[a]=b
+  }
+ }
+ return true
+}
+function possible(i,m,list){
+ if(list.some((v,j)=>i!==j&&v&&!!(v.mask&m.mask)))return false;
+ if(!special?.pipes)return true;
+ const copy=list.slice();copy[i]=m;return icingOK(copy)
+}
+function conflict(i,m){return !possible(i,m,at)}
+function icingArt(c){
+ const {indices,sockets}=c.icing;
+ const points=indices.map(i=>center(c[i]));
+ const mid=(a,b)=>a.map((v,i)=>(v+b[i])/2);
+ const start=points[0],end=points.at(-1);
+ if(sockets[0])points.unshift(mid(center(sockets[0]),start));
+ if(sockets[1])points.push(mid(center(sockets[1]),end));
+ const d='M'+points.map(p=>p.join(' ')).join('L');
+ return path(d,'none','#b04c75',19)+path(d,'none','#fffaf1',12)+path(d,'none','#ffcedd',4)+
+ (!sockets[0]?g('translate('+start.join(' ')+') scale(1.13)',vignette(6,0).replace('#fff6cc','#af6447')):'')+
+ (!sockets[1]?g('translate('+(end[0]-22)+' '+(end[1]-22)+') scale(1.38)',heart('#ff7296','#a44664',2)):'')
+}
+function moon(cx,cy,r){
+ return g('translate('+cx+' '+cy+') scale('+r+')',el(0,0,23,23,'#7652af','#fffbf2',2.8)+path('M3 -15A16 16 0 1 0 15 6A14 14 0 0 1 3 -15Z','#ffe777','#fff3ab',1.7))
+}
+function pieceArt(c,i,shade=false){
+ let body=plush(c,i);
+ if(c.icing)body+=icingArt(c);
+ if(special?.links?.includes(i)){
+  const [x,y]=center(c[0]);body+=moon(x,y,1.05)
+ }
+ return shade?g('',body,'opacity=".8"')+path(border(c,10).d,'#a08cff38','#8565be',5,'stroke-dasharray="12 7"'):body
+}
+function assembled(m,i){
+ return pieceArt(m.c,i)+(m.shadow?'<g data-twin="1">'+pieceArt(m.shadow,i,true)+'</g>':'')
+}
+function preview(m,fill,stroke){
+ return path(border(m.c,10).d,fill,stroke,5,'stroke-dasharray="9 7" pointer-events="none"')+
+ (m.shadow?path(border(m.shadow,10).d,'#be9aff85','#7853cd',6,'stroke-dasharray="9 7" pointer-events="none"'):'')
+}
+function setBoard(){
+ const all=bonus?cells.concat(save.stars[lv].base.flat()):cells;
+ grid=bounds(all);blank=cavity();board.setAttribute('viewBox',grid.box(22));
+ const flip=!!special?.flip;
+ $('flip').hidden=!flip;$('actions').classList.toggle('mirror',flip);
+ $('rotate').style.display=lv>=10?'inline-flex':'none';
+ $('stage').dataset.mode=bonus?'6':special?modeOf(lv):'0'
+}
+function secretMark(){
+ if(bonus||classic||legacy||!secrets[lv]||save.stars[lv]||at.some(Boolean))return '';
+ const [x,y]=center(secrets[lv][1]);
+ return g('translate('+x+' '+y+') scale(1.1)',vignette(6,0).replace('#fff6cc','#b17635'),'pointer-events="none"')
+}
+function modeArt(){
+ if(special?.links){
+  const x=(special.axis+1)*50;
+  return path('M'+x+' '+(grid.y-10)+'v'+(grid.h+20),'none','#9166bf',5,'stroke-dasharray="12 11" opacity=".8" pointer-events="none"')
+ }
+ return ''
+}
+function start(n,fresh=false,extra=false){
+ if(!unlocked(n)||extra&&!save.stars[n])return;
+ clearTimeout(winTimer);stopDrag();lv=n;solution=null;bonus=extra;
+ const run=fresh?null:extra?save.stars[n].run:save.runs[n];
+ legacy=!!run?.legacy;classic=!!run?.classic;clue=null;found=!!run?.found;
+ const state=build(n,legacy,classic,bonus);
+ special=state.spec;parts=state.forms;opts=state.moves;cells=state.target;
+ if(Number(document.body.dataset.scene)!==changeWorld())scene();
+ turn=startingAngles().map((r,i)=>opts[i][run?.turn?.[i]]?run.turn[i]:r);
+ at=parts.map((p,i)=>opts[i][turn[i]].find(m=>m.id===run?.at?.[i])||null);
+ stack=[];sel=-1;hint=null;
+ if(at.every(Boolean)){if(legacy||classic)return start(n,true);resetPositions();found=false}
+ $('notice').classList.remove('show');
+ remember();ribbonText();setBoard();refresh()
+}
 function propose(){
  // Try to finish from the current arrangement before suggesting a correction.
  const all=opts.map((a,i)=>[...new Map(a.flat().reverse().map(m=>[m.id,m])).values()].sort((a,b)=>Number(b.home)-Number(a.home)||Number(b.r===turn[i])-Number(a.r===turn[i])));
  const occupied=new Set(at.filter(Boolean).map(m=>m.id));
  const canonical=new Set(opts.map(a=>a[0][0].id));
- if(!legacy&&at.every(m=>!m||canonical.has(m.id))){
+ if(at.every(m=>!m||m.home))solution=opts.map(a=>a[0][0]);
+ else if(!special?.pipes&&!special?.links&&!legacy&&at.every(m=>!m||canonical.has(m.id))){
   const used=new Set(occupied);
   solution=at.map((m,i)=>{
    if(m)return m;
@@ -703,7 +872,10 @@ function propose(){
    if(!choices||ok.length<choices.length){choices=ok;j=k}
   }
   const next=indices.filter(i=>i!==j);
-  for(let m of choices){ans[j]=m;if(dfs(next,used|m.mask))return true;if(limit<0)break}
+  for(let m of choices){
+   if(special?.pipes&&!possible(j,m,ans))continue;
+   ans[j]=m;if(dfs(next,used|m.mask))return true;ans[j]=null;if(limit<0)break
+  }
   return false
  }
  if(solution&&at.every((m,i)=>!m||solution[i].id===m.id))ans=solution.slice();
@@ -718,27 +890,15 @@ function propose(){
  if(i===-1)i=at.findIndex((m,i)=>m&&m.id!==opts[i][0][0].id);
  return {i,remove:true,m:at[i]}
 }
-function start(n,fresh=false){
- if(!unlocked(n))return;
- clearTimeout(winTimer);stopDrag();lv=n;solution=null;
- const run=fresh?null:save.runs[n];
- legacy=!!run?.legacy;clue=null;
- const {forms,moves,target}=build(n,legacy);
- if(Number(document.body.dataset.scene)!==changeWorld())scene();
- parts=forms;opts=moves;cells=target;grid=bounds(target);blank=cavity();
- turn=startingAngles().map((r,i)=>run?.turn?.[i]??r);
- at=parts.map((p,i)=>opts[i][turn[i]].find(m=>m.id===run?.at?.[i])||null);
- stack=[];sel=-1;hint=null;
- if(at.every(Boolean)){if(legacy)return start(n,true);resetPositions()}
- ribbonText();
- board.setAttribute('viewBox',grid.box(22));
- $('rotate').style.display=n>=10?'inline-flex':'none';
- refresh();remember()
-}
 function pcount(){return parts.length}
 function startingAngles(){
  let count=lv<10?0:Math.min(pcount(),1+Math.floor((lv-10)*.36));
+ if(special){
+  const phase=lv<40?lv%10:lv%5;
+  count=Math.min(count,Math.min(pcount(),1+Math.floor(phase*1.5)))
+ }
  return parts.map((a,i)=>{
+  if(special?.flip?.includes(i))return 6+(lv===20?0:(i+lv)%6);
   if((i+lv)%pcount()>=count)return 0;
   const rotations=Math.min(5,1+Math.floor((lv-10)/5));
   const k=1+((i*11+lv*7)%rotations);
@@ -748,10 +908,12 @@ function startingAngles(){
 }
 function resetPositions(){at=parts.map(()=>null);turn=startingAngles()}
 function remember(){
- save.runs[lv]={legacy,turn:[...turn],at:at.map(x=>x?.id||null)};
+ const run={legacy,classic,found,turn:[...turn],at:at.map(x=>x?.id||null)};
+ if(bonus)save.stars[lv].run=run;
+ else save.runs[lv]=run;
  save.lv=lv;try{localStorage.setItem('mofu-v1',JSON.stringify(save))}catch{if(local){local=false;toast(t('浏览器禁止存储，本次进度仅在当前页面保留'))}}
 }
-function snapshot(){clue=null;stack.push([turn.slice(),at.slice()]);if(stack.length>100)stack.shift();hint=null}
+function snapshot(){clue=null;stack.push([turn.slice(),at.slice(),found]);if(stack.length>100)stack.shift();hint=null}
 function refresh(pop=-1){
  if(drag)stopDrag();
  skin=pref.skin||(1+Math.floor(lv/5));
@@ -760,17 +922,19 @@ function refresh(pop=-1){
  $('mute').innerHTML=icon(pref.sound?'sound':'mute');$('mute').title=pref.sound?t('关闭音效'):t('开启音效');
  $('mute').setAttribute('aria-pressed',String(pref.sound));
  $('undo').disabled=!stack.length;$('rotate').disabled=sel<0;
+ $('flip').disabled=sel<0;
  $('progress').innerHTML=icon('piece')+at.filter(Boolean).length+' / '+pcount();
  $('tip').innerHTML=icon('hand')+(hint?(hint.remove?t('点一下框出的拼块，先把它收回'):t('拖到虚线处，或轻点虚线放入')):sel!==-1?(lv<10?t('轻点轮廓放下，再点拼块取消'):t('再点拼块旋转，轻点轮廓放下')):lv<10?t('拖动拼块，拼出{0}',lvName(lv)):t('点两次旋转，拼出{0}',lvName(lv)));
  if(clue){
   $('tip').textContent=t('星标格有 {0} 种放法 · 再点提示看落点',clue.count)
  }
+ updateTip();
  const mark=clue?g('translate('+clue.x+' '+clue.y+') scale(1.35)',vignette(6,0).replace('#fff6cc','#c77532'),'pointer-events="none"'):'';
- const p=hint?path(border(hint.m.c,9).d,hint.remove?'#ff4b6733':palettes[hint.i][1]+'77',hint.remove?'#c63243':palettes[hint.i][2],5,'stroke-dasharray="9 7" pointer-events="none"'):'';
- board.innerHTML=blank+at.map((m,i)=>m?g('',plush(m.c,i),'data-p="'+i+'" class="'+(pop===i?'stamp':'')+'"'):'').join('')+p+mark+'<g id="landing" pointer-events="none"></g>';
+ const p=hint?preview(hint.m,hint.remove?'#ff4b6733':palettes[hint.i][1]+'77',hint.remove?'#c63243':palettes[hint.i][2]):'';
+ board.innerHTML=frozen()+blank+modeArt()+secretMark()+at.map((m,i)=>m?g('',assembled(m,i),'data-p="'+i+'" class="'+(pop===i?'stamp':'')+'"'):'').join('')+p+mark+'<g id="landing" pointer-events="none"></g>';
  tray.innerHTML=parts.map((p,i)=>{
   let c=p[turn[i]],v=bounds(c);
-  return '<button data-i="'+i+'" aria-label="'+t('拼块 {0}',i+1)+'" aria-pressed="'+(i===sel)+'" class="slot '+(sel===i?'chosen':'')+'" '+(at[i]?'disabled':'')+'>'+(at[i]?icon('plain'):svg(v.box(20),plush(c,i)))+'</button>'
+  return '<button data-i="'+i+'" aria-label="'+t('拼块 {0}',i+1)+'" aria-pressed="'+(i===sel)+'" class="slot '+(sel===i?'chosen':'')+'" '+(at[i]?'disabled':'')+'>'+(at[i]?icon('plain'):svg(v.box(20),pieceArt(c,i)))+'</button>'
  }).join('');
  layout()
 }
@@ -786,19 +950,31 @@ function toast(s){clearTimeout(msgTimer);$('notice').textContent=s;$('notice').c
 function place(i,m){
  if(!m||conflict(i,m))return;
  if(at[i]?.id===m.id){refresh();return}
- snapshot();at[i]=m;turn[i]=m.r;sel=-1;
+ snapshot();
+ if(!bonus&&!legacy&&!classic&&secrets[lv]&&!at.some(Boolean)){
+  found=m.c.some(p=>key(p)===key(secrets[lv][1]));
+  if(found&&!save.stars[lv])toast(t('星星亮了！拼完看看吧'))
+ }
+ at[i]=m;turn[i]=m.r;sel=-1;
  const won=at.every(Boolean);
- if(won&&!save.solved.includes(lv))save.solved.push(lv);
+ if(won){
+  if(bonus)save.stars[lv].earned=true;
+  else{
+   if(!save.solved.includes(lv))save.solved.push(lv);
+   if(found&&secrets[lv]&&!save.stars[lv])save.stars[lv]={base:at.map(m=>m.c),earned:false}
+  }
+ }
  refresh(i);remember();sound('drop');if(pref.vibration)navigator.vibrate?.(14);
  if(won){winTimer=setTimeout(celebrate,pref.motion?440:10)}
 }
 function take(i){if(!at[i])return;snapshot();at[i]=null;sel=i;refresh();remember();sound('pick')}
-function spin(i){
- if(lv<10||i<0)return;
- snapshot();turn[i]=(turn[i]+1)%6;sel=i;refresh();remember();sound('turn')
+function spin(i,flip=false){
+ if(lv<10||i<0||flip&&!special?.flip||at[i])return;
+ snapshot();turn[i]=flip?flipTurn(turn[i]):stepTurn(turn[i]);sel=i;refresh();remember();sound('turn')
 }
-function find(i,x,y,click=false){
+function find(i,x,y,click=false,twin=false){
  let mat=board.getScreenCTM(),point=new DOMPoint(x,y).matrixTransform(mat.inverse());
+ if(twin)point.x=(special.axis+1)*100-point.x;
  let dist=Infinity,match=null;
  if(click&&hint?.i===i&&!hint.remove){
   const m=hint.m;
@@ -818,7 +994,7 @@ function begin(e){
  if(!node){
   if(board.contains(e.target)&&sel>=0){
    const m=find(sel,e.clientX,e.clientY,true);
-   if(m)place(sel,m);else toast(lv<10?t('这里放不下，试试别处'):t('这里放不下，试试旋转拼块'))
+   if(m)place(sel,m);else toast(reason(sel)||(lv<10?t('这里放不下，试试别处'):t('这里放不下，试试旋转拼块')))
   }
   return
  }
@@ -829,8 +1005,9 @@ function begin(e){
  // Keep the grabbed point fixed in piece coordinates, including off-centre grabs.
  const source=held?node:node.querySelector('svg'),matrix=source.getScreenCTM();
  const grab=new DOMPoint(e.clientX,e.clientY).matrixTransform(matrix.inverse());
- const center=held?at[i]:size;
- drag={node,i,held,size,unit,id:e.pointerId,sx:e.clientX,sy:e.clientY,
+ const twin=held&&!!e.target.closest('[data-twin]');
+ const center=twin?bounds(at[i].shadow):held?at[i]:size;
+ drag={node,i,held,twin,size,unit,id:e.pointerId,sx:e.clientX,sy:e.clientY,
   dx:center.cx-grab.x,dy:center.cy-grab.y,initial:matrix.a/unit};
  sound('pick')
 }
@@ -841,7 +1018,8 @@ function move(e){
  if(!d.active){
   if(travel<4)return;
   d.active=true;
-  ghost.setAttribute('viewBox',size.box());ghost.innerHTML=plush(parts[i][turn[i]],i);
+  ghost.setAttribute('viewBox',size.box());const shape=parts[i][turn[i]];
+  ghost.innerHTML=d.twin?g('translate('+(2*size.cx)+' 0) scale(-1 1)',pieceArt(shape,i,true)):pieceArt(shape,i);
   Object.assign(ghost.style,{display:'block',width:size.w*unit+'px',height:size.h*unit+'px'});
   node.style.opacity='.18';
  }
@@ -849,11 +1027,11 @@ function move(e){
  d.progress=Math.max(d.progress||0,Math.min(1,(travel-4)/48));
  const scale=d.initial+(1-d.initial)*d.progress;
  const x=e.clientX+d.dx*unit*scale,y=e.clientY+d.dy*unit*scale;
- const m=find(i,x,y);
+ const m=find(i,x,y,false,d.twin);
  ghost.style.transform='translate3d('+x+'px,'+y+'px,0) translate(-50%,-50%) scale('+scale+')';
  if(m!==d.m){
   d.m=m;
-  $('landing').innerHTML=m?path(border(m.c,11).d,palettes[i][1]+'99',palettes[i][2],4,'stroke-dasharray="8 6"'):''
+  $('landing').innerHTML=m?preview(m,palettes[i][1]+'99',palettes[i][2]):''
  }
 }
 function stopDrag(){
@@ -868,7 +1046,7 @@ function end(e){
  if(active){
   if(m)place(i,m);
   else if(held&&e.clientY>=tray.getBoundingClientRect().top&&e.clientX>=tray.getBoundingClientRect().left&&e.clientX<=tray.getBoundingClientRect().right)take(i);
-  else{sound('turn');toast(t('对准空位，看到虚线再松手'))}
+  else{sound('turn');toast(reason(i)||t('对准空位，看到虚线再松手'))}
  }else if(held)take(i);
  else select(i)
 }
@@ -882,17 +1060,18 @@ window.addEventListener('pointerup',end);window.addEventListener('pointercancel'
 window.addEventListener('blur',stopDrag);
 window.addEventListener('resize',()=>{stopDrag();layout()});
 tray.onclick=e=>{if(e.detail===0&&e.target.closest('[data-i]'))select(+e.target.closest('[data-i]').dataset.i)};
-$('undo').onclick=()=>{if(!stack.length)return;clearTimeout(winTimer);[turn,at]=stack.pop();hint=null;clue=null;sel=-1;refresh();remember();sound('turn')};
+$('undo').onclick=()=>{if(!stack.length)return;clearTimeout(winTimer);[turn,at,found]=stack.pop();hint=null;clue=null;sel=-1;refresh();remember();sound('turn')};
+$('flip').onclick=()=>spin(sel,true);
 $('rotate').onclick=()=>spin(sel);
-$('restart').onclick=()=>{clearTimeout(winTimer);snapshot();resetPositions();sel=-1;refresh();remember();sound('turn')};
+$('restart').onclick=()=>{clearTimeout(winTimer);snapshot();found=false;resetPositions();sel=-1;refresh();remember();sound('turn')};
 // Show the most constrained remaining triangle without giving away the block.
 function insight(){
  const holes=new Map(cells.map(p=>[key(p),{p,choices:new Set()}]));
- for(const m of at)if(m)for(const t of m.c)holes.delete(key(t));
+ for(const m of at)if(m)for(const t of m.area)holes.delete(key(t));
  opts.forEach((forms,i)=>{
   if(at[i])return;
   for(const m of forms.flat())if(!conflict(i,m)){
-   for(const t of m.c)holes.get(key(t)).choices.add(m.id)
+   for(const t of m.area)holes.get(key(t)).choices.add(m.id)
   }
  });
  const first=[...holes.values()].sort((a,b)=>a.choices.size-b.choices.size)[0];
@@ -908,7 +1087,7 @@ $('hint').onclick=()=>{
   clue=insight();if(clue){refresh();sound('pick');return}
  }
  if(clue&&!h.remove){
-  const i=solution.findIndex(m=>m.c.some(t=>key(t)===clue.cell));
+  const i=solution.findIndex(m=>m.area.some(t=>key(t)===clue.cell));
   if(i>=0&&!at[i])h={i,m:solution[i]}
  }
  clue=null;
@@ -917,7 +1096,7 @@ $('hint').onclick=()=>{
 };
 
 
-const words={"绒绒拼图":["もふもふパズル","Mofu Puzzle"],"返回主页":["ホームに戻る","Back to home"],"主页":["ホーム","Home"],"音效":["効果音","Sound"],"装扮":["きせかえ","Style"],"设置":["設定","Settings"],"拼图轮廓":["パズルの枠","Puzzle outline"],"待拼的拼块":["手元のピース","Available pieces"],"选关":["ステージ","Levels"],"撤销":["戻す","Undo"],"重来":["リセット","Reset"],"旋转":["回転","Rotate"],"提示":["ヒント","Hint"],"第 {0} 关":["ステージ {0}","Level {0}"],"关卡横幅":["Lv. {0}","Level {0}"],"浏览器禁止存储，本次进度仅在当前页面保留":["保存できないため、このページを閉じると進み具合が失われます。","Saving is unavailable. Progress lasts until you leave this page."],"关闭音效":["効果音をオフにする","Mute sound"],"开启音效":["効果音をオンにする","Turn sound on"],"点一下框出的拼块，先把它收回":["囲まれたピースをタップして戻そう","Tap the outlined piece to take it back"],"拖到虚线处，或轻点虚线放入":["点線にドラッグするか、点線をタップ","Drag to the outline or tap it to place"],"轻点轮廓放下，再点拼块取消":["枠をタップで置く、ピースをタップで解除","Tap to place or tap the piece to cancel"],"再点拼块旋转，轻点轮廓放下":["もう一度タップで回転、枠をタップで置く","Tap again to rotate, tap the board to place"],"拖动拼块，拼出{0}":["ドラッグして「{0}」を作ろう","Drag pieces to make {0}"],"点两次旋转，拼出{0}":["ピースを2回タップで回転 · {0}","Tap twice to rotate · {0}"],"星标格有 {0} 种放法 · 再点提示看落点":["星のマスは{0}通り。もう一度ヒント！","★ {0} possible fits · Tap Hint again"],"拼块 {0}":["ピース {0}","Piece {0}"],"这里放不下，试试别处":["ここには置けないよ。別の場所を試そう","Try a different spot"],"这里放不下，试试旋转拼块":["ここには置けないよ。回転してみよう","Try rotating the piece"],"对准空位，看到虚线再松手":["点線が出たら指を離してね","Release when the outline appears"],"关闭":["閉じる","Close"],"选择关卡":["ステージ選択","Choose Level"],"已完成 {0} / 50":["クリア {0} / 50","Done {0} / 50"],"继续游戏":["つづきから","Continue"],"再玩一次":["もう一度","Play again"],"开始游戏":["はじめる","Play"],"第 {0} 章":["第{0}章","Chapter {0}"],"切换章节":["チャプターを選ぶ","Choose chapter"],"已完成":["クリア","Cleared"],"进行中":["挑戦中","Current"],"未解锁":["ロック中","Locked"],"我的装扮":["きせかえ","Style"],"游戏设置":["ゲーム設定","Settings"],"语言":["言語","Language"],"陪伴伙伴":["おともだち","Pals"],"背景":["背景","Scene"],"拼块材质":["素材","Finish"],"装扮好啦":["決定","Done"],"自动装扮每 5 关换材质，每 10 关换场景。":["自動では5面ごとに素材、10面ごとに背景が変わります。","Auto mode changes the finish every 5 levels and the scene every 10."],"游戏音效":["効果音","Sound effects"],"音量":["音量","Volume"],"动画效果":["アニメーション","Animations"],"辅助吸附":["吸着アシスト","Snap to grid"],"第 21 关起先给线索":["ステージ21から手がかりを先に表示","Clues first from level 21"],"拼合震动":["はめると振動","Vibrate on fit"],"玩法说明":["遊び方","How to play"],"进度已自动保存":["自動保存中","Autosaved"],"当前无法保存进度":["保存できません","Saving unavailable"],"清除游戏进度":["データを消す","Clear progress"],"怎么玩":["遊び方","How to play"],"把所有拼块放进轮廓，刚好拼满就过关。拖到虚线出现后松手，也可以先点一块，再点想放的位置。":["すべてのピースで枠を埋めたらクリア。ドラッグして点線が出たら指を離そう。ピースをタップしてから、置きたい場所をタップしてもOK。","Fill the outline with every piece. Drag a piece until the dashed outline appears, then release. You can also tap a piece and then tap where you want it to go."],"点棋盘上的拼块可以收回，拖动它可以换位置。第 11 关起，再点一次选中的拼块，或按「旋转」，顺时针转 60°。":["置いたピースはタップで手元に戻せます。ドラッグで移動もできます。ステージ11からは、選んだピースをもう一度タップするか「回転」を押すと、時計回りに60°回ります。","Tap a placed piece to pick it up or drag it to move it. From level 11, tap a selected piece again or press Rotate to turn it 60° clockwise."],"第 21 关起，点「提示」先标出放法较少的一格，同形摆法只算一次。再点显示建议，第三次执行。已经选好拼块时可以直接看摆法。":["ステージ21からは「ヒント」で置き方の少ないマスに星が付きます。同じ形の置き方は1通りと数えます。もう一度で置き方を表示し、3回目で実行します。ピースを選んでいるときは、すぐに置き方が表示されます。","From level 21, Hint first marks a cell with few possible fits. Identical shapes in the same spot count once. Tap again to see a move and a third time to make it. Select a piece first to skip the clue."],"点「重来」后也能撤销。":["「リセット」の後でも「戻す」で元に戻せます。","Undo works even after Reset."],"返回设置":["設定に戻る","Back to settings"],"清除全部进度？":["データを消す？","Clear progress?"],"会清空 50 关的通关记录和拼到一半的进度，保留装扮与设置。清除后无法恢复。":["全50ステージのクリア記録と途中のパズルを削除します。きせかえと設定は残ります。この操作は取り消せません。","This deletes completed and unfinished puzzles across all 50 levels. Your style and settings will stay. This cannot be undone."],"取消":["キャンセル","Cancel"],"确认清除":["消す","Delete"],"50 关全部拼好啦！":["全50ステージクリア！","All 50 levels complete!"],"{0}拼好啦！":["{0}完成！","{0} complete!"],"第 {0} 关完成 · 已收集 {1} / 50":["ステージ{0}クリア · {1} / 50","Level {0} cleared · {1} / 50"],"下一关开始，再点一次拼块就能旋转。":["次のステージからはピースをもう一度タップすると回転できます。","From the next level, tap a piece again to rotate it."],"回到选关":["ステージ選択","Levels"],"下一关":["次へ","Next level"],"继续第 {0} 关":["ステージ{0}へ","Level {0}"],"绒绒草甸":["もふもふ草原","Fluffy Meadow"],"果冻小镇":["ゼリーの町","Jelly Town"],"泡泡海湾":["あわあわ湾","Bubble Bay"],"枫糖森林":["メープルの森","Maple Forest"],"星光梦境":["星降る夢","Starlit Dreams"],"奶兔和小熊":["うさぎとくま","Bunny & Bear"],"橘猫和灰猫":["茶トラと灰猫","Two Cats"],"晴空草地":["青空の草原","Sunny Field"],"蜜桃夕阳":["桃色の夕暮れ","Peach Dusk"],"薰衣草夜":["紫の夜","Lilac Night"],"跟随章节":["章に合わせる","Auto"],"跟随关卡":["おまかせ","Auto"],"毛绒布偶":["ぬいぐるみ","Plush"],"条纹糖果":["しましま飴","Candy Stripe"],"果冻史莱姆":["ぷるぷるゼリー","Jelly Slime"],"奶油布丁":["プリン","Pudding"],"冰爽苏打":["ひんやりソーダ","Iced Soda"],"贝壳珍珠":["パール","Pearl"],"焦糖奶霜":["キャラメル","Caramel"],"枫糖琥珀":["メープル","Maple Amber"],"水晶冰糖":["氷砂糖","Rock Candy"],"星河软糖":["星空グミ","Star Gummy"],"奶油小猫":["クリームねこ","Cream Kitty"],"草莓心":["いちごハート","Berry Heart"],"布丁山":["プリン山","Pudding Hill"],"小鱼干":["にぼし","Tiny Fish"],"蝴蝶结":["リボン","Bow"],"折纸船":["紙の舟","Paper Boat"],"甜筒":["ソフトクリーム","Ice Cream"],"小王冠":["小さな王冠","Crown"],"长颈鹿":["キリン","Giraffe"],"小风筝":["たこ","Kite"],"糖果纸":["飴の包み紙","Candy Wrap"],"风车":["かざぐるま","Pinwheel"],"草莓挞":["いちごタルト","Berry Tart"],"小蘑菇":["きのこ","Mushroom"],"小鲸鱼":["くじら","Little Whale"],"小熊糖":["くまグミ","Gummy Bear"],"薄荷叶":["ミントの葉","Mint Leaf"],"糖果屋":["お菓子の家","Candy House"],"糖霜星":["砂糖の星","Sugar Star"],"纸飞机":["紙飛行機","Paper Plane"],"小螃蟹":["かに","Crab"],"果冻杯":["カップゼリー","Jelly Cup"],"水滴":["しずく","Raindrop"],"小恐龙":["恐竜","Dinosaur"],"海星":["ヒトデ","Starfish"],"小雨伞":["かさ","Umbrella"],"小兔子":["うさぎ","Bunny"],"软绵云":["ふわふわ雲","Soft Cloud"],"爱心信封":["ラブレター","Love Letter"],"深海贝壳":["深海の貝","Seashell"],"小鸭子":["あひる","Duckling"],"星月":["月と星","Moon & Star"],"小松树":["小さな松","Pine Tree"],"魔法帽":["魔法の帽子","Magic Hat"],"小松鼠":["りす","Squirrel"],"蝴蝶":["ちょうちょ","Butterfly"],"小狐狸":["きつね","Fox"],"纸鹤":["折り鶴","Paper Crane"],"铃铛":["鈴","Bell"],"冰晶":["氷の結晶","Ice Crystal"],"小火箭":["ロケット","Rocket"],"双子星":["ふたご星","Twin Stars"],"梦幻城堡":["夢のお城","Dream Castle"],"小天鹅":["白鳥の子","Baby Swan"],"绒绒花":["もふもふ花","Fluffy Bloom"],"雪团猫":["雪ねこ","Snow Kitty"],"小行星":["小惑星","Asteroid"],"幸运锦鲤":["幸運のこい","Lucky Koi"],"流星雨":["流星群","Star Shower"],"晚安小熊":["おやすみくま","Sleepy Bear"]};
+const words={"绒绒拼图":["もふもふパズル","Mofu Puzzle"],"返回主页":["ホームに戻る","Back to home"],"主页":["ホーム","Home"],"音效":["効果音","Sound"],"装扮":["きせかえ","Style"],"设置":["設定","Settings"],"拼图轮廓":["パズルの枠","Puzzle outline"],"待拼的拼块":["手元のピース","Available pieces"],"选关":["ステージ","Levels"],"撤销":["戻す","Undo"],"重来":["リセット","Reset"],"旋转":["回転","Rotate"],"提示":["ヒント","Hint"],"第 {0} 关":["ステージ {0}","Level {0}"],"关卡横幅":["Lv. {0}","Level {0}"],"浏览器禁止存储，本次进度仅在当前页面保留":["保存できないため、このページを閉じると進み具合が失われます。","Saving is unavailable. Progress lasts until you leave this page."],"关闭音效":["効果音をオフにする","Mute sound"],"开启音效":["効果音をオンにする","Turn sound on"],"点一下框出的拼块，先把它收回":["囲まれたピースをタップして戻そう","Tap the outlined piece to take it back"],"拖到虚线处，或轻点虚线放入":["点線にドラッグするか、点線をタップ","Drag to the outline or tap it to place"],"轻点轮廓放下，再点拼块取消":["枠をタップで置く、ピースをタップで解除","Tap to place or tap the piece to cancel"],"再点拼块旋转，轻点轮廓放下":["もう一度タップで回転、枠をタップで置く","Tap again to rotate, tap the board to place"],"拖动拼块，拼出{0}":["ドラッグして「{0}」を作ろう","Drag pieces to make {0}"],"点两次旋转，拼出{0}":["ピースを2回タップで回転 · {0}","Tap twice to rotate · {0}"],"星标格有 {0} 种放法 · 再点提示看落点":["星のマスは{0}通り。もう一度ヒント！","★ {0} possible fits · Tap Hint again"],"拼块 {0}":["ピース {0}","Piece {0}"],"这里放不下，试试别处":["ここには置けないよ。別の場所を試そう","Try a different spot"],"这里放不下，试试旋转拼块":["ここには置けないよ。回転してみよう","Try rotating the piece"],"对准空位，看到虚线再松手":["点線が出たら指を離してね","Release when the outline appears"],"关闭":["閉じる","Close"],"选择关卡":["ステージ選択","Choose Level"],"已完成 {0} / 50":["クリア {0} / 50","Done {0} / 50"],"继续游戏":["つづきから","Continue"],"再玩一次":["もう一度","Play again"],"开始游戏":["はじめる","Play"],"第 {0} 章":["第{0}章","Chapter {0}"],"切换章节":["チャプターを選ぶ","Choose chapter"],"已完成":["クリア","Cleared"],"进行中":["挑戦中","Current"],"未解锁":["ロック中","Locked"],"我的装扮":["きせかえ","Style"],"游戏设置":["ゲーム設定","Settings"],"语言":["言語","Language"],"陪伴伙伴":["おともだち","Pals"],"背景":["背景","Scene"],"拼块材质":["素材","Finish"],"装扮好啦":["決定","Done"],"自动装扮每 5 关换材质，每 10 关换场景。":["自動では5面ごとに素材、10面ごとに背景が変わります。","Auto mode changes the finish every 5 levels and the scene every 10."],"游戏音效":["効果音","Sound effects"],"音量":["音量","Volume"],"动画效果":["アニメーション","Animations"],"辅助吸附":["吸着アシスト","Snap to grid"],"第 21 关起先给线索":["ステージ21から手がかりを先に表示","Clues first from level 21"],"拼合震动":["はめると振動","Vibrate on fit"],"玩法说明":["遊び方","How to play"],"进度已自动保存":["自動保存中","Autosaved"],"当前无法保存进度":["保存できません","Saving unavailable"],"清除游戏进度":["データを消す","Clear progress"],"怎么玩":["遊び方","How to play"],"把所有拼块放进轮廓，刚好拼满就过关。拖到虚线出现后松手，也可以先点一块，再点想放的位置。":["すべてのピースで枠を埋めたらクリア。ドラッグして点線が出たら指を離そう。ピースをタップしてから、置きたい場所をタップしてもOK。","Fill the outline with every piece. Drag a piece until the dashed outline appears, then release. You can also tap a piece and then tap where you want it to go."],"点棋盘上的拼块可以收回，拖动它可以换位置。第 11 关起，再点一次选中的拼块，或按「旋转」，顺时针转 60°。":["置いたピースはタップで手元に戻せます。ドラッグで移動もできます。ステージ11からは、選んだピースをもう一度タップするか「回転」を押すと、時計回りに60°回ります。","Tap a placed piece to pick it up or drag it to move it. From level 11, tap a selected piece again or press Rotate to turn it 60° clockwise."],"第 21 关起，点「提示」先标出放法较少的一格，同形摆法只算一次。再点显示建议，第三次执行。已经选好拼块时可以直接看摆法。":["ステージ21からは「ヒント」で置き方の少ないマスに星が付きます。同じ形の置き方は1通りと数えます。もう一度で置き方を表示し、3回目で実行します。ピースを選んでいるときは、すぐに置き方が表示されます。","From level 21, Hint first marks a cell with few possible fits. Identical shapes in the same spot count once. Tap again to see a move and a third time to make it. Select a piece first to skip the clue."],"点「重来」后也能撤销。":["「リセット」の後でも「戻す」で元に戻せます。","Undo works even after Reset."],"返回设置":["設定に戻る","Back to settings"],"清除全部进度？":["データを消す？","Clear progress?"],"会清空 50 关的通关记录和拼到一半的进度，保留装扮与设置。清除后无法恢复。":["全50ステージのクリア記録と途中のパズルを削除します。きせかえと設定は残ります。この操作は取り消せません。","This deletes completed and unfinished puzzles across all 50 levels. Your style and settings will stay. This cannot be undone."],"取消":["キャンセル","Cancel"],"确认清除":["消す","Delete"],"50 关全部拼好啦！":["全50ステージクリア！","All 50 levels complete!"],"{0}拼好啦！":["{0}完成！","{0} complete!"],"第 {0} 关完成 · 已收集 {1} / 50":["ステージ{0}クリア · {1} / 50","Level {0} cleared · {1} / 50"],"下一关开始，再点一次拼块就能旋转。":["次のステージからはピースをもう一度タップすると回転できます。","From the next level, tap a piece again to rotate it."],"回到选关":["ステージ選択","Levels"],"下一关":["次へ","Next level"],"继续第 {0} 关":["ステージ{0}へ","Level {0}"],"绒绒草甸":["もふもふ草原","Fluffy Meadow"],"果冻小镇":["ゼリーの町","Jelly Town"],"泡泡海湾":["あわあわ湾","Bubble Bay"],"枫糖森林":["メープルの森","Maple Forest"],"星光梦境":["星降る夢","Starlit Dreams"],"奶兔和小熊":["うさぎとくま","Bunny & Bear"],"橘猫和灰猫":["茶トラと灰猫","Two Cats"],"晴空草地":["青空の草原","Sunny Field"],"蜜桃夕阳":["桃色の夕暮れ","Peach Dusk"],"薰衣草夜":["紫の夜","Lilac Night"],"跟随章节":["章に合わせる","Auto"],"跟随关卡":["おまかせ","Auto"],"毛绒布偶":["ぬいぐるみ","Plush"],"条纹糖果":["しましま飴","Candy Stripe"],"果冻史莱姆":["ぷるぷるゼリー","Jelly Slime"],"奶油布丁":["プリン","Pudding"],"冰爽苏打":["ひんやりソーダ","Iced Soda"],"贝壳珍珠":["パール","Pearl"],"焦糖奶霜":["キャラメル","Caramel"],"枫糖琥珀":["メープル","Maple Amber"],"水晶冰糖":["氷砂糖","Rock Candy"],"星河软糖":["星空グミ","Star Gummy"],"奶油小猫":["クリームねこ","Cream Kitty"],"草莓心":["いちごハート","Berry Heart"],"布丁山":["プリン山","Pudding Hill"],"小鱼干":["にぼし","Tiny Fish"],"蝴蝶结":["リボン","Bow"],"折纸船":["紙の舟","Paper Boat"],"甜筒":["ソフトクリーム","Ice Cream"],"小王冠":["小さな王冠","Crown"],"长颈鹿":["キリン","Giraffe"],"小风筝":["たこ","Kite"],"糖果纸":["飴の包み紙","Candy Wrap"],"风车":["かざぐるま","Pinwheel"],"草莓挞":["いちごタルト","Berry Tart"],"小蘑菇":["きのこ","Mushroom"],"小鲸鱼":["くじら","Little Whale"],"小熊糖":["くまグミ","Gummy Bear"],"薄荷叶":["ミントの葉","Mint Leaf"],"糖果屋":["お菓子の家","Candy House"],"糖霜星":["砂糖の星","Sugar Star"],"纸飞机":["紙飛行機","Paper Plane"],"小螃蟹":["かに","Crab"],"果冻杯":["カップゼリー","Jelly Cup"],"水滴":["しずく","Raindrop"],"小恐龙":["恐竜","Dinosaur"],"海星":["ヒトデ","Starfish"],"小雨伞":["かさ","Umbrella"],"小兔子":["うさぎ","Bunny"],"软绵云":["ふわふわ雲","Soft Cloud"],"爱心信封":["ラブレター","Love Letter"],"深海贝壳":["深海の貝","Seashell"],"小鸭子":["あひる","Duckling"],"星月":["月と星","Moon & Star"],"小松树":["小さな松","Pine Tree"],"魔法帽":["魔法の帽子","Magic Hat"],"小松鼠":["りす","Squirrel"],"蝴蝶":["ちょうちょ","Butterfly"],"小狐狸":["きつね","Fox"],"纸鹤":["折り鶴","Paper Crane"],"铃铛":["鈴","Bell"],"冰晶":["氷の結晶","Ice Crystal"],"小火箭":["ロケット","Rocket"],"双子星":["ふたご星","Twin Stars"],"梦幻城堡":["夢のお城","Dream Castle"],"小天鹅":["白鳥の子","Baby Swan"],"绒绒花":["もふもふ花","Fluffy Bloom"],"雪团猫":["雪ねこ","Snow Kitty"],"小行星":["小惑星","Asteroid"],"幸运锦鲤":["幸運のこい","Lucky Koi"],"流星雨":["流星群","Star Shower"],"晚安小熊":["おやすみくま","Sleepy Bear"],"镜面翻转":["ミラー反転","Mirror Flip"],"双重拼图":["ふたつのパズル","Twin Puzzles"],"糖霜连线":["アイシングの道","Icing Trail"],"影子联动":["月のかげ","Moon Shadows"],"基础拼图":["基本のパズル","Classic"],"旋转拼块":["ピースの回転","Rotation"],"翻面":["反転","Flip"],"猫与心":["ねことハート","Cat & Heart"],"帆与鱼":["船と魚","Boat & Fish"],"蘑菇与叶":["きのこと葉","Cap & Leaf"],"皇冠丝带":["王冠とリボン","Royal Bow"],"甜点派对":["おやつの会","Tea Party"],"山与风筝":["山とたこ","Hill & Kite"],"飞行日记":["空の旅","Sky Trip"],"小熊之家":["くまの家","Bear Den"],"蟹与鲸":["かにとくじら","Sea Pals"],"兔与海星":["海辺のうさぎ","Beach Pals"],"星之结晶":["星の結晶","Star Crystal"],"飞翔的心":["翼のハート","Winged Heart"],"礼物丝带":["贈り物のリボン","Gift Ribbon"],"糖果灯笼":["キャンディランタン","Candy Lantern"],"蘑菇花园":["きのこの庭","Mushroom Garden"],"星星亮了！拼完看看吧":["星が光ったよ！完成させよう","A star lit up! Finish the puzzle."],"星星图鉴":["星のアルバム","Star Album"],"隐藏轮廓":["ひみつの形","Secret Shape"],"已收集 {0} / {1}":["集めた星 {0} / {1}","Stars collected · {0} / {1}"],"有些拼图藏着小星星。第一块放在哪里很重要。":["星が隠れたステージがあります。最初のピースを置く場所が鍵です。","Look for a tiny star. Where you place the first piece matters."],"尚未发现":["まだひみつ","Undiscovered"],"继续拼隐藏轮廓":["ひみつの形に挑戦","Reveal secret shape"],"点亮了新星星":["星をゲット！","Star collected!"],"已点亮":["獲得済み","Collected"],"待完成":["挑戦する","Play"],"选中拼块，试试「翻面」":["ピースを選んで「反転」","Choose a piece and try Flip"],"用同一盒拼块填满两边":["同じトレーで両方を埋めよう","Share the pieces between both shapes"],"连通星星和爱心，不能断线":["星とハートをつなごう","Join the star and heart with icing"],"月牙拼块会带着影子一起移动":["月のピースは影と一緒に動くよ","Moon pieces move with their shadows"],"补齐新轮廓，收集星星":["新しい枠を埋めて星を集めよう","Fill the new outline to collect a star"],"旋转不合适？试试翻面":["回しても合わなければ反転しよう","Try flipping the piece"],"看看另一边有没有空位":["もう一方の枠も見てみよう","Try the other shape"],"糖霜要对齐，不能留断头或绕圈":["道を合わせてね。行き止まりと輪は作れません","Match icing ends. No gaps or loops."],"本体和影子都需要空位":["ピースと影の両方に空きが必要です","Both the piece and its shadow need space"],"有些拼块翻到了背面，光旋转拼不进去。先选拼块，点「翻面」左右翻转，再旋转到合适的角度。":["裏返しのピースは回すだけでは入りません。選んで「反転」を押すと左右が入れ替わります。回転と組み合わせてみよう。","Some pieces start face down. Select one and use Flip to mirror it left to right, then rotate it to fit."],"两个轮廓共用同一盒拼块。有的拼块两边都放得下，先为形状特殊的拼块留好位置。":["ふたつの枠に共通のピースを使います。両方に入るものもあるので、珍しい形の場所を先に探そう。","Both shapes share one tray. Some pieces fit on either side. Save space for the more unusual shapes."],"填满轮廓，还要把糖霜拼成一条从星星到爱心的路。糖霜不能撞到边缘、接上空白边或绕成圈。":["枠を埋めながら星からハートまで道をつなごう。枠の外や線のない辺にはつなげません。輪も作れません。","Fill the outline and connect the star to the heart with one icing trail. The trail cannot point outside the board, meet a blank edge, or form a loop."],"带月牙的拼块会在虚线另一侧投下影子。两边必须同时放得下。移动或收回其中一边，另一边也会跟着动。":["月の印が付いたピースは点線の反対側に影が出ます。両方が入る場所を探そう。片方を動かすともう片方も動きます。","A moon piece casts a shadow across the dashed line. Both halves must fit. Move or remove either half and the other follows."],"旧版拼图 · 重玩时开启新玩法":["以前のパズル · 再プレイで新ルール","Saved puzzle · Replay for new rules"]};
 const langs=['zh','ja','en'],choices=['简体中文','日本語','English'];
 const urlLanguage=langs.indexOf(new URLSearchParams(location.search).get('lang'));
 if(urlLanguage>=0)pref.lang=urlLanguage;
@@ -926,7 +1105,13 @@ function t(key,...args){
  const phrase=pref.lang?words[key]?.[pref.lang-1]??key:key;
  return phrase.replace(/\{(\d+)\}/g,(_,i)=>String(args[i]))
 }
-function lvName(n){return t((save.runs[n]?.legacy?oldLevels:levels)[n][0])}
+function lvName(n){
+ const run=save.runs[n];
+ if(run?.legacy)return t(oldLevels[n][0]);
+ if(!run?.classic&&specials[n]?.duo)return t(duos[n-30]);
+ if(!run?.classic&&n===48)return t('星之结晶');
+ return t(levels[n][0])
+}
 function lvText(n){return t('第 {0} 关',n+1)}
 function ribbonText(){
  const number=String(lv+1).padStart(2,'0');
@@ -939,7 +1124,7 @@ function translateUI(){
   $(id).setAttribute('aria-label',t(key));
   if(id==='dress'||id==='gear')$(id).title=t(key)
  }
- for(const [id,key] of Object.entries({levels:'选关',undo:'撤销',restart:'重来',rotate:'旋转',hint:'提示',dress:'',gear:''})){
+ for(const [id,key] of Object.entries({levels:'选关',undo:'撤销',restart:'重来',rotate:'旋转',hint:'提示',flip:'翻面',dress:'',gear:''})){
   $(id).innerHTML=icon(id)+(key?'<span>'+t(key)+'</span>':'')
  }
  const title=[['绒','绒','拼','图'],['もふ','もふ','パズ','ル'],['Mo','fu','Puz','zle']][pref.lang];
@@ -1008,7 +1193,7 @@ function home(focus=true){
  clearTimeout(winTimer);stopDrag();$('notice').classList.remove('show');
  document.body.classList.add('lobby');
  const n=resume();
- if(lv!==n||at.every(Boolean))start(n);else paintHome();
+ if(bonus||lv!==n||at.every(Boolean))start(n);else paintHome();
  window.scrollTo(0,0);
  if(focus)$('go').focus({preventScroll:true})
 }
@@ -1016,11 +1201,12 @@ function enter(n){
  if(!unlocked(n))return;
  if(modal.open)modal.close();
  document.body.classList.remove('lobby');
- if(lv!==n||at.every(Boolean))start(n);else layout();
+ if(bonus||lv!==n||at.every(Boolean))start(n);else layout();
  window.scrollTo(0,0);$('levels').focus({preventScroll:true});sound('pick')
 }
 function setupHome(){
  translateUI();
+ $('total').onclick=album;
  $('backHome').onclick=()=>home();
  $('browse').onclick=()=>choose(Math.floor((frontier()<0?lv:frontier())/10));
  $('go').onclick=()=>enter(lv)
@@ -1028,8 +1214,11 @@ function setupHome(){
 let homeArt='';
 function paintHome(){
  const total=save.solved.length,playing=at.some(Boolean)&&!at.every(Boolean);
- $('total').innerHTML=icon('piece')+'<span>'+t('已完成 {0} / 50',total)+'</span>';
+ $('total').innerHTML=icon('star')+'<span>'+t('已完成 {0} / 50',total)+'</span>';
  $('go').innerHTML='<span>'+icon('play')+(playing||total&&total<50?t('继续游戏'):total===50?t('再玩一次'):t('开始游戏'))+'</span><small>'+lvText(lv)+' · '+lvName(lv)+'</small>';
+ $('total').title=t('星星图鉴');
+ $('total').setAttribute('aria-label',t('已完成 {0} / 50',total)+' · '+t('星星图鉴'));
+ 
  const id=pref.pair+'-'+skin;
  if(homeArt===id)return;
  homeArt=id;
@@ -1063,7 +1252,7 @@ function choose(chapter=Math.floor(lv/10)){
  const tiles='<div class="mapGrid">'+series(10,j=>{
   const n=range+j,done=save.solved.includes(n),state=done?'check':unlocked(n)?'active':'lock';
   const name=lvName(n),status=done?t('已完成'):state==='active'?t('进行中'):t('未解锁');
-  return '<button data-level="'+n+'" class="tile '+state+'" aria-label="'+lvText(n)+' '+name+', '+status+'" '+(state==='lock'?'disabled':state==='active'?'aria-current="step"':'')+'><b>'+String(n+1).padStart(2,'0')+'</b><span>'+name+'</span>'+icon(state)+'</button>'
+  return '<button data-level="'+n+'" class="tile '+state+'" aria-label="'+lvText(n)+' '+name+', '+status+'" '+(state==='lock'?'disabled':state==='active'?'aria-current="step"':'')+'><b>'+String(n+1).padStart(2,'0')+'</b><span>'+name+'</span>'+icon(state)+(save.stars[n]?'<i class="gotStar">'+icon(save.stars[n].earned?'star':'heart')+'</i>':'')+'</button>'
  })+'</div>';
  const legend='<div class="legend">'+[t('已完成'),t('进行中'),t('未解锁')].map((s,i)=>'<span>'+icon(['check','active','lock'][i])+s+'</span>').join('')+'</div>';
  const switching=modal.open&&modal.querySelector('.map');
@@ -1104,25 +1293,79 @@ function settings(dress=false){
  $('vol').onchange=()=>sound('drop');
  $('look').onclick=()=>settings(true);
  $('guide').onclick=()=>{
-  show(t('怎么玩'),'<div style="text-align:left">'+["把所有拼块放进轮廓，刚好拼满就过关。拖到虚线出现后松手，也可以先点一块，再点想放的位置。", "点棋盘上的拼块可以收回，拖动它可以换位置。第 11 关起，再点一次选中的拼块，或按「旋转」，顺时针转 60°。", "第 21 关起，点「提示」先标出放法较少的一格，同形摆法只算一次。再点显示建议，第三次执行。已经选好拼块时可以直接看摆法。", "点「重来」后也能撤销。"].map(k=>'<p>'+t(k)+'</p>').join('')+'</div>'+btn('back',t('返回设置'),'primary'));$('back').onclick=()=>settings()
+  show(t('怎么玩'),'<div style="text-align:left">'+["把所有拼块放进轮廓，刚好拼满就过关。拖到虚线出现后松手，也可以先点一块，再点想放的位置。", "点棋盘上的拼块可以收回，拖动它可以换位置。第 11 关起，再点一次选中的拼块，或按「旋转」，顺时针转 60°。", "第 21 关起，点「提示」先标出放法较少的一格，同形摆法只算一次。再点显示建议，第三次执行。已经选好拼块时可以直接看摆法。", "点「重来」后也能撤销。"].map(k=>'<p>'+t(k)+'</p>').join('')+ruleList()+'</div>'+btn('back',t('返回设置'),'primary'));$('back').onclick=()=>settings()
 
  };
  $('reset').onclick=()=>{
   show(t('清除全部进度？'),'<p>'+t('会清空 50 关的通关记录和拼到一半的进度，保留装扮与设置。清除后无法恢复。')+'</p>'+pairButtons(btn('back',t('取消')),btn('yes',t('确认清除'),'primary')));
-  $('back').onclick=()=>settings();$('yes').onclick=()=>{save.solved=[];save.runs={};modal.close();start(0,true);home()}
+  $('back').onclick=()=>settings();$('yes').onclick=()=>{save.solved=[];save.runs={};save.stars={};modal.close();start(0,true);home()}
  }
+}
+const basicRules=[
+ '有些拼块翻到了背面，光旋转拼不进去。先选拼块，点「翻面」左右翻转，再旋转到合适的角度。',
+ '两个轮廓共用同一盒拼块。有的拼块两边都放得下，先为形状特殊的拼块留好位置。',
+ '填满轮廓，还要把糖霜拼成一条从星星到爱心的路。糖霜不能撞到边缘、接上空白边或绕成圈。',
+ '带月牙的拼块会在虚线另一侧投下影子。两边必须同时放得下。移动或收回其中一边，另一边也会跟着动。'
+];
+const quickTips=['选中拼块，试试「翻面」','用同一盒拼块填满两边','连通星星和爱心，不能断线','月牙拼块会带着影子一起移动'];
+function ruleList(){
+ return basicRules.map((s,i)=>'<h3>'+['21–30','31–40','41–45','46–50'][i]+' · '+t(modeNames[i+2])+'</h3><p>'+t(s)+'</p>').join('')
+}
+function reason(i){
+ if(!special||special.links&&!special.links.includes(i))return '';
+ return t(['旋转不合适？试试翻面','看看另一边有没有空位','糖霜要对齐，不能留断头或绕圈','本体和影子都需要空位'][modeOf(lv)-2])
+}
+function updateTip(){
+ const tip=$('tip'),type=modeOf(lv);
+ tip.classList.toggle('learn',!!special);tip.disabled=!special;
+ if(!hint&&!clue){
+  if(bonus)tip.textContent=t('补齐新轮廓，收集星星');
+  else if(special)tip.innerHTML='<span>'+t(quickTips[type-2])+'</span><b aria-hidden="true">?</b>';
+  else if((classic||legacy)&&lv>=20)tip.textContent=t('旧版拼图 · 重玩时开启新玩法')
+ }
+ tip.onclick=()=>{if(special)show(t(modeNames[type]),'<p>'+t(basicRules[type-2])+'</p>')}
+}
+function frozen(){
+ if(!bonus)return '';
+ return g('',save.stars[lv].base.map((c,i)=>plush(c,i)).join(''),'opacity=".76" pointer-events="none"')
+}
+function startExtra(n,fresh=false){
+ if(!save.stars[n])return;
+ if(win.open)win.close();if(modal.open)modal.close();
+ document.body.classList.remove('lobby');start(n,fresh,true);window.scrollTo(0,0);
+ $('levels').focus({preventScroll:true})
+}
+function album(){
+ const count=Object.values(save.stars).filter(s=>s.earned).length;
+ const cards=Object.entries(secrets).map(([k,[name,,P]])=>{
+  const s=save.stars[k];
+  let picture=svg('-32 -32 64 64',vignette(6,0));
+  if(s){
+   const box=bounds(s.base.concat(P).flat());
+   picture=svg(box.box(20),s.base.map((c,i)=>plush(c,i)).join('')+(s.earned?P.map((c,i)=>plush(c,i)).join(''):path(border(P.flat(),9).d,'#edd6b788','#b78564',6,'stroke-dasharray="12 7"')))
+  }
+  return '<button class="secretCard" data-secret="'+k+'" '+(s?'':'disabled')+'>'+picture+'<strong>'+t(s?name:'尚未发现')+'</strong><small>'+(s?lvText(+k)+' · '+t(s.earned?'已点亮':'待完成'):'? ? ?')+'</small></button>'
+ }).join('');
+ show(t('星星图鉴'),'<strong>'+t('已收集 {0} / {1}',count,Object.keys(secrets).length)+'</strong><div class="collection">'+cards+'</div><small>'+t('有些拼图藏着小星星。第一块放在哪里很重要。')+'</small>');
+ modal.querySelectorAll('[data-secret]:enabled').forEach(b=>b.onclick=()=>startExtra(+b.dataset.secret))
 }
 function celebrate(){
  if(!at.every(Boolean))return;
  if(modal.open)modal.close();
- let next=lv<49&&unlocked(lv+1)?lv+1:frontier();
- win.innerHTML='<h2 id="win-title" autofocus tabindex="-1">'+(save.solved.length===50?t('50 关全部拼好啦！'):t('{0}拼好啦！',lvName(lv)))+'</h2>'+svg(grid.box(14),at.map((m,i)=>plush(m.c,i)).join(''),'id="album"')+'<div><small>'+t('第 {0} 关完成 · 已收集 {1} / 50',lv+1,save.solved.length)+'</small></div><p>'+(lv===9?t('下一关开始，再点一次拼块就能旋转。'):'')+'</p>'+pairButtons(btn('again',t('再玩一次')),btn('next',next<0?t('回到选关'):next===lv+1?t('下一关'):t('继续第 {0} 关',next+1),'primary'))+'<button id="winHome">'+icon('house')+''+t('返回主页')+'</button>';
+ const next=lv<49&&unlocked(lv+1)?lv+1:frontier();
+ const name=bonus?t(secrets[lv][0]):lvName(lv);
+ const title=!bonus&&save.solved.length===50?t('50 关全部拼好啦！'):t('{0}拼好啦！',name);
+ const caption=bonus?t('点亮了新星星'):t('第 {0} 关完成 · 已收集 {1} / 50',lv+1,save.solved.length);
+ const extra=!bonus&&save.stars[lv]?'<button id="reveal">'+icon('star')+t('继续拼隐藏轮廓')+'</button>':'';
+ const nextText=next<0?t('回到选关'):next===lv+1?t('下一关'):t('继续第 {0} 关',next+1);
+ win.innerHTML='<h2 id="win-title" autofocus tabindex="-1">'+title+'</h2>'+svg(grid.box(14),frozen()+at.map((m,i)=>assembled(m,i)).join(''),'id="album"')+'<div><small>'+caption+'</small></div>'+extra+'<p>'+(lv===9?t('下一关开始，再点一次拼块就能旋转。'):'')+'</p>'+pairButtons(btn('again',t('再玩一次')),btn('next',nextText,'primary'))+'<button id="winHome">'+icon('house')+t('返回主页')+'</button>';
+ if(extra)$('reveal').onclick=()=>startExtra(lv);
  $('winHome').onclick=()=>{win.close();home()};
  win.showModal();sound('win');
  if(pref.motion)for(let i=0;i<35;i++){
   const b=document.createElement('i');b.className='bits';b.style.cssText='left:'+Math.random()*100+'vw;background:'+palettes[i%12][1]+';animation-delay:'+Math.random()*.5+'s';win.appendChild(b);setTimeout(()=>b.remove(),2250)
  }
- $('again').onclick=()=>{win.close();start(lv,true)};
+ $('again').onclick=()=>{win.close();start(lv,true,bonus)};
  $('next').onclick=()=>{win.close();if(next<0){start(lv,true);choose()}else start(next)}
 }
 win.oncancel=e=>{e.preventDefault();win.close();start(lv,true);choose()};
@@ -1132,6 +1375,7 @@ $('gear').onclick=()=>settings();$('dress').onclick=()=>settings(true);$('levels
 window.addEventListener('keydown',e=>{
  if(onHome()||modal.open||win.open||drag||at.every(Boolean))return;
  if(e.key==='Escape'){sel=-1;hint=null;refresh()}
+ if(e.key.toLowerCase()==='f'&&sel>=0&&!e.ctrlKey&&!e.metaKey)spin(sel,true);
  if(e.key.toLowerCase()==='r'&&sel>=0&&!e.ctrlKey&&!e.metaKey)spin(sel);
  if(e.key.toLowerCase()==='z'&&(e.ctrlKey||e.metaKey)){e.preventDefault();$('undo').click()}
 });
