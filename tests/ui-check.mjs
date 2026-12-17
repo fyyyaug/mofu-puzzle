@@ -11,17 +11,25 @@ const html=readFileSync(new URL('../index.html',import.meta.url),'utf8')
 // This scenario uses only the isolated, in-memory save in the generated test page.
 function runGameTests(){
  const assert=(ok,reason)=>{if(!ok)throw Error(reason)};
+ const language=pref.lang;
  const map=(i)=>modal.querySelector('[data-level="'+i+'"]');
  const openMap=()=>$('browse').click();
  assert(onHome()&&frontier()===0&&lv===0,'first visit');
  openMap();map(1).click();assert(modal.open&&onHome(),'locked tile');map(0).click();
  enter(9);start(19);assert(lv===0,'direct locked entry');
  place(0,opts[0][0][0]);const first=at[0].id;
+ for(const i of [(language+1)%3,language]){
+  $('gear').click();const pick=modal.querySelector('[data-pref="lang"]');
+  pick.selectedIndex=i;pick.dispatchEvent(new Event('change'));
+  assert(pref.lang===i&&at[0].id===first,'switch on board');
+  modal.querySelector('.close').click()
+ }
  $('backHome').click();$('go').click();
  assert(at[0].id===first,'resume');
  $('undo').click();assert(!at[0],'undo after returning');
  pref.motion=false;
  for(let i=0;i<50;i++){
+  if(language===2)assert(!/[\u4e00-\u9fff]/.test($('game').innerText),'untranslated gameplay');
   assert(lv===i&&frontier()===i,'wrong level '+i);
   const chapter=Math.floor(i/10);
   assert(+document.body.dataset.scene===worlds[chapter],'chapter scene '+i);
@@ -35,6 +43,7 @@ function runGameTests(){
    turn[j]=0;place(j,opts[j][0][0])
   }
   clearTimeout(winTimer);celebrate();
+  if(language===2)assert(!/[\u4e00-\u9fff]/.test(win.innerText),'untranslated result');
   assert(win.open&&save.solved.length===i+1,'win '+i);
   if(i===0||i%10===9){
    $('winHome').click();assert(onHome(),'win to home');
@@ -46,7 +55,9 @@ function runGameTests(){
  save.solved=[0,2,24];save.lv=30;save.runs[30]={at:['saved']};
  assert(resume()===1&&unlocked(2)&&!unlocked(3)&&!unlocked(30),'old progress');
  home();assert(save.runs[30].at[0]==='saved','locked save lost');
- $('gear').click();$('reset').click();$('yes').click();
+ $('gear').click();$('reset').click();
+ if(language===2)assert(!/[\u4e00-\u9fff]/.test(modal.innerText),'untranslated confirmation');
+ $('yes').click();
  assert(onHome()&&lv===0&&frontier()===0&&!unlocked(1)&&!save.solved.length,'reset');
 }
 
@@ -85,7 +96,7 @@ async function run(){
    const modal=find('#modal'),heading=find('.modal-head h2'),close=find('.close'),body=find('.modal-content');
    check(d.activeElement===heading,'heading focus');
    const lines=all('.line');
-   check(lines.length===(id==='dress'?3:vib?6:5),'row count');
+   check(lines.length===(id==='dress'?3:vib?7:6),'row count');
    check(modal.open,id+' open');fit(body,id);fit(modal,id);
    near(x(modal),x(heading),id+' heading');near(y(heading),y(close),'close Y');centered(close,close.querySelector('svg'));
    check(box(heading).right<=box(close).left,'heading overlaps close');
@@ -104,6 +115,11 @@ async function run(){
     }
     if(field.classList.contains('field')){
      const a=field.querySelector('select');
+     if(a.dataset.pref==='lang'){
+      check(a.options.length===3,'language list');
+      check(a.selectedOptions[0].text===field.querySelector('.value').textContent,'language text');
+      continue;
+     }
      for(let j=0;j<a.options.length;j++){
       a.selectedIndex=j;a.dispatchEvent(new win.Event('change'));
       const t=field.querySelector('.value');fit(t,'choice');near(y(t),y(field.querySelector('svg')),'select arrow');
@@ -136,15 +152,22 @@ async function run(){
    check(box(find('.notes')).bottom<=box(body).bottom+1,'unreachable footer');
    close.click();check(!modal.open,'close');check(d.activeElement===find('#'+id),'focus return');return r
   }
+  for(const lang of [0,1,2]){
+   find('#gear').click();
+   const picker=find('[data-pref="lang"]');picker.selectedIndex=lang;picker.dispatchEvent(new win.Event('change'));
+   check(d.documentElement.lang===['zh-CN','ja','en'][lang],'switch language');
+   find('.close').click();
   for(const [w,h] of sizes){
    frame.width=w;frame.height=h;
    await new Promise(requestAnimationFrame);
    for(const scale of [100,125,200])for(const vib of [false,true]){
-    context=[w,h,scale,vib].join('/');scenarios++;
-    await new Promise(requestAnimationFrame);
+    context=[lang,w,h,scale,vib].join('/');scenarios++;
+    summary.textContent='Checking '+context+' ('+errors.length+' failures)';
     d.documentElement.style.fontSize=scale+'%';win.testVibrate=vib;
     const foyer=find('#foyer'),go=find('#go'),browse=find('#browse');
-    fit(d.documentElement,'home');
+    fit(d.documentElement,'home');fit(go,'play label');fit(browse,'browse');
+    check(box(find('#brand')).width<=frame.width,'logo');
+    check(box(find('#brand')).bottom<=box(find('#friends')).top+1,'logo overlap');
     near(x(go),x(browse),'home buttons X');near(box(go).width,box(browse).width,'home button width');
     check(box(go).bottom+8<=box(browse).top,'home buttons overlap');
     check(box(find('header')).bottom<=box(foyer).top+1,'header overlap');
@@ -193,16 +216,23 @@ async function run(){
     for(const group of ['#levels','#gear']){
      find(group).click();
      if(group==='#gear')find('#guide').click();
+     if(lang===2)check(!/[\u4e00-\u9fff]/.test(find('#modal').innerText),'English dialog');
      fit(find('.modal-content'),group);find('.close').click()
     }
     find('#backHome').click();check(d.body.classList.contains('lobby'),'return home');
    }
   }
+  }
   context='progress';
+  for(let lang=0;lang<3;lang++){
   const trial=await openGame(390,844);
-  trial.contentWindow.runGameTests();trial.remove();
-  summary.textContent=JSON.stringify({levelsPlayed:50,scenarios,checks,errors:errors.length,worstIconOffset:worst});
-  report.textContent=[...new Set(errors.map(e=>e.split(' ').slice(1,3).join(' '))),...errors.slice(0,12)].join('\n');
+  const doc=trial.contentDocument;
+  doc.getElementById('gear').click();
+  const pick=doc.querySelector('[data-pref="lang"]');pick.selectedIndex=lang;pick.dispatchEvent(new trial.contentWindow.Event('change'));
+  doc.querySelector('.close').click();
+  trial.contentWindow.runGameTests();trial.remove()}
+  summary.textContent=JSON.stringify({levelsPerLanguage:50,languages:3,scenarios,checks,errors:errors.length,worstIconOffset:worst});
+  report.textContent=[...new Set(errors.map(e=>e.split(' ').slice(1,3).join(' '))),...errors.slice(0,90)].join('\n');
   frame.remove();
   for(const mode of ['home','browse','go']){
    const f=await openGame(390,780,true);
