@@ -39,18 +39,57 @@ function runGameTests(){
   if(i%10)assert(map(i-1).classList.contains('check')&&!map(i-1).disabled,'cleared tile');
   if(i%10<9)assert(map(i+1).classList.contains('lock')&&map(i+1).disabled,'future tile');
   map(i).click();
-  for(let j=0;j<parts.length;j++){
-   turn[j]=0;place(j,opts[j][0][0])
+  assert(!!special===(i>=20)&&!$('flip').hidden===(i>=20&&i<30),'rules '+i);
+  const order=parts.map((_,j)=>j);
+  if(secrets[i]){
+   const mark=key(secrets[i][1]),j=opts.findIndex(forms=>forms[0][0].c.some(p=>key(p)===mark));
+   assert(j>=0,'unreachable star');order.unshift(...order.splice(j,1))
+  }
+  if(special){
+   $('tip').click();assert(modal.open,'rule sheet');
+   if(language===2)assert(!/[\u4e00-\u9fff]/.test(modal.innerText),'untranslated rules');
+   modal.querySelector('.close').click();
+   if(special.pipes){
+    const canonical=opts.map(a=>a[0][0]);assert(icingOK(canonical),'broken solution');
+    assert(opts.some((forms,j)=>forms.flat().some(m=>canonical.some((v,k)=>j!==k&&!(m.mask&v.mask)&&!icingOK([m,v])))),'no blocked seam')
+   }
+   if(special.duo)assert(special.duo.length===2,'two outlines');
+   if(special.links){
+    const j=special.links[0],m=opts[j][0][0];
+    assert(m.shadow&&m.area.length===2*m.c.length,'shadow area');
+    place(j,m);assert(board.querySelector('[data-twin]'),'shadow missing');
+    take(j);assert(!at[j],'linked pickup');$('undo').click();assert(at[j]===m,'linked undo');$('undo').click()
+   }
+  }
+  for(const j of order){
+   if(turn[j]>=6){select(j);$('flip').click();assert(turn[j]<6,'flip')}
+   if(turn[j]){if(sel!==j)select(j);for(let k=0;k<6&&turn[j];k++)$('rotate').click()}
+   assert(!turn[j],'rotation');place(j,opts[j][0][0]);assert(at[j],'placement')
   }
   clearTimeout(winTimer);celebrate();
   if(language===2)assert(!/[\u4e00-\u9fff]/.test(win.innerText),'untranslated result');
   assert(win.open&&save.solved.length===i+1,'win '+i);
+  if(secrets[i]){
+   assert($('reveal')&&!save.stars[i].earned,'hidden unlock');
+   $('reveal').click();assert(bonus&&parts.length===4,'extension');
+   place(0,opts[0][0][0]);$('backHome').click();$('total').click();
+   assert(modal.querySelectorAll('[data-secret]').length===4,'album');
+   modal.querySelector('[data-secret="'+i+'"]').click();
+   assert(bonus&&at[0]?.home,'saved extension');
+   for(let k=0;k<10&&!at.every(Boolean);k++)$('hint').click();
+   clearTimeout(winTimer);celebrate();
+   assert(win.open&&save.stars[i].earned&&frontier()===i+1&&save.solved.length===i+1,'optional achievement');
+  }
   if(i===0||i%10===9){
    $('winHome').click();assert(onHome(),'win to home');
    if(i<49){openMap();assert(!!map(i+1),'next chapter');map(i+1).click()}
   }else $('next').click()
  }
  assert(frontier()===-1&&levels.every((_,i)=>unlocked(i)),'complete');
+ const old=build(31,false,true).moves[0][0][0];
+ save.runs[31]={classic:true,turn:[0],at:[old.id]};enter(31);
+ assert(classic&&!special&&at[0]?.home,'old game kept');
+ start(31,true);assert(special.duo&&!classic,'new rules on replay');home();
  openMap();map(0).click();assert(lv===0&&!at.some(Boolean),'replay');
  save.solved=[0,2,24];save.lv=30;save.runs[30]={at:['saved']};
  assert(resume()===1&&unlocked(2)&&!unlocked(3)&&!unlocked(30),'old progress');
@@ -58,10 +97,10 @@ function runGameTests(){
  $('gear').click();$('reset').click();
  if(language===2)assert(!/[\u4e00-\u9fff]/.test(modal.innerText),'untranslated confirmation');
  $('yes').click();
- assert(onHome()&&lv===0&&frontier()===0&&!unlocked(1)&&!save.solved.length,'reset');
+ assert(onHome()&&lv===0&&frontier()===0&&!unlocked(1)&&!save.solved.length&&!Object.keys(save.stars).length,'reset');
 }
 
-const source=JSON.stringify(html.replace('</script>', ';'+runGameTests.toString().replace('function runGameTests','window.runGameTests=function')+'</script>')).replaceAll('<','\\u003c');
+const source=JSON.stringify(html.replace('</script>', ';window.review=n=>{save.solved=levels.map((_,i)=>i);enter(n)};'+runGameTests.toString().replace('function runGameTests','window.runGameTests=function')+'</script>')).replaceAll('<','\\u003c');
 console.log(`<!doctype html><meta charset="utf-8"><title>绒绒拼图 · 布局检查</title>
 <style>body{font:16px system-ui;background:#dfe6ef}iframe{border:0}pre{white-space:pre-wrap}#sample{display:flex;gap:12px}#bench{position:absolute;left:-5000px}</style>
 <p id="summary">Checking…</p><pre></pre><div id="sample"></div><div id="bench"></div>
@@ -230,7 +269,21 @@ async function run(){
   doc.getElementById('gear').click();
   const pick=doc.querySelector('[data-pref="lang"]');pick.selectedIndex=lang;pick.dispatchEvent(new trial.contentWindow.Event('change'));
   doc.querySelector('.close').click();
-  trial.contentWindow.runGameTests();trial.remove()}
+  trial.contentWindow.runGameTests();
+  for(const [w,h] of sizes){
+   trial.width=w;trial.height=h;await new Promise(requestAnimationFrame);
+   for(const n of [20,29,39,44,49]){
+    context='mode/'+[lang,w,h,n+1].join('/');
+    trial.contentWindow.review(n);
+    const actions=doc.getElementById('actions'),tip=doc.getElementById('tip');
+    fit(actions,'mode buttons');fit(tip,'mode tip');
+    for(const b of actions.querySelectorAll('button:not([hidden])'))fit(b,'mode '+b.id);
+    check(box(actions).bottom<=h+1,'actions offscreen');
+    check(box(tip).bottom<=box(doc.getElementById('stage')).bottom,'rules clipped');
+    check(box(tip).top>=box(doc.getElementById('board')).bottom-2,'board and tip overlap')
+   }
+  }
+  trial.remove()}
   summary.textContent=JSON.stringify({levelsPerLanguage:50,languages:3,scenarios,checks,errors:errors.length,worstIconOffset:worst});
   report.textContent=[...new Set(errors.map(e=>e.split(' ').slice(1,3).join(' '))),...errors.slice(0,90)].join('\n');
   frame.remove();
