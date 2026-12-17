@@ -23,15 +23,28 @@ Fit the little smiling pieces into each outline, from Cream Kitty to Sleepy Bear
 - Use the shirt icon to change your animal pals, scene, and piece finish. The gear menu controls sound effects, animations, snapping, and more.
 - Progress is saved in your browser. Clearing site data removes your save.
 
+## New rules and hidden achievements
+
+| Levels | Mode | A little tip |
+| --- | --- | --- |
+| 21–30 | Mirror Flip | Look at which way the corners bend. Choose a piece and tap **Flip** to mirror it. |
+| 31–40 | Twin Puzzles | Both outlines share one tray. Start with pieces that only fit on one side. |
+| 41–45 | Icing Trail | Fill the board and join the star to the heart with one continuous trail. Watch out for gaps and loops. |
+| 46–50 | Moon Shadows | Moon pieces cast a shadow across the dotted line. Leave room on both sides. |
+
+Tap the question mark below the board to check the current rule. Finish a puzzle started in an older version under its original rules, then replay it to try the new ones.
+
+Four ordinary levels hide bonus puzzles. If you spot a little star, think about where to place your first piece. Once you finish, see what you can add to the original outline. Tap the progress counter on the home screen to open the **Star Album** and resume any bonus puzzle you’ve found. Skipping one never blocks the next level.
+
 ## Five chapters
 
 | Levels | Scene | Pieces | Finishes |
 | --- | --- | --- | --- |
 | 01–10 | Fluffy Meadow | 4–6 | Plush, Candy Stripe |
 | 11–20 | Jelly Town | 6–8 | Jelly Slime, Pudding |
-| 21–30 | Bubble Bay | 8–10 | Iced Soda, Pearl |
-| 31–40 | Maple Forest | 10–12 | Caramel, Maple Amber |
-| 41–50 | Starlit Dreams | 12–15 | Rock Candy, Star Gummy |
+| 21–30 | Bubble Bay | 5–10 | Iced Soda, Pearl |
+| 31–40 | Maple Forest | 6–12 | Caramel, Maple Amber |
+| 41–50 | Starlit Dreams | 6–10 | Rock Candy, Star Gummy |
 
 By default, the finish changes every five levels and the scene every ten. Pick your favorites in **Style** to keep them. Levels cleared in older versions stay open. Unfinished puzzles keep their piece positions until you unlock them.
 
