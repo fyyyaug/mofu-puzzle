@@ -317,6 +317,74 @@ nav .round svg{width:1.44em;height:1.44em;grid-area:1/1}
 .tile:focus-visible{outline-offset:3px}
 #friends{margin-top:2.2%}
 @media(max-height:520px) and (min-aspect-ratio:6/5){#friends{margin-top:1%}}
+/* Localized text shares the same touch targets and centers. */
+:lang(ja) body{font-family:"Hiragino Maru Gothic ProN","Yu Gothic","Hiragino Sans",system-ui,sans-serif}
+html[lang=ja] #brand{font-size:min(10.6vw,8.5dvh,74px)}
+html[lang=en] #brand{font-size:min(12vw,9.4dvh,88px);letter-spacing:-.055em;gap:.02em}
+html[lang=en] #brand span:nth-child(3){margin-left:.22em}
+html[lang=en] #brand span{transform:rotate(-5deg);-webkit-text-stroke:.135em #fff}
+html[lang=en] #brand span:nth-child(even){transform:rotate(3deg)}
+html:not([lang=zh-CN]) #brand span{white-space:nowrap}
+html:not([lang=zh-CN]) .tile span{white-space:normal;overflow-wrap:anywhere;text-wrap:balance;line-height:1.14;font-size:.92em}
+html:not([lang=zh-CN]) .tile{padding-inline:.35em;grid-template-columns:1.9em minmax(0,1fr) 1.9em}
+html:not([lang=zh-CN]) .tile b{height:1.9em}
+html:not([lang=zh-CN]) .mapBanner strong{font-size:1.16em;letter-spacing:0;line-height:1.12;text-wrap:balance;-webkit-text-stroke:3px #fff}
+html:not([lang=zh-CN]) .mapBanner small{font-size:.81em;padding:3px 5px}
+html:not([lang=zh-CN]) .mapBanner{grid-template-columns:20% 60% 20%}
+html:not([lang=zh-CN]) .mapBanner svg:last-child{max-width:100%;place-self:end center}
+html:not([lang=zh-CN]) #tip{font-size:clamp(11.5px,3.25vw,17px);gap:3px;padding-inline:5px;text-align:center;text-wrap:balance;line-height:1.25}
+html:not([lang=zh-CN]) #ribbon b{font-size:min(4vw,2.6dvh,26px);letter-spacing:0}
+html:not([lang=zh-CN]) #go small{font-size:clamp(12px,3.45vw,16px);letter-spacing:0}
+html:not([lang=zh-CN]) #win .pair button{height:auto;min-height:46px;white-space:normal;line-height:1.15;text-wrap:balance}
+html:not([lang=zh-CN]) .modal-head h2{font-size:1.25rem;overflow-wrap:anywhere}
+#modal .modal-content{overflow-wrap:anywhere}
+#modal .modal-content>button.primary{white-space:normal;min-height:46px;height:auto;padding-block:8px;max-width:100%}
+.options{min-height:calc(7 * var(--row))}
+.options .portrait svg{width:min(40%,calc(2.18 * var(--row)))}
+html:not([lang=zh-CN]) .options .field{width:max(var(--control),calc(7em + 44px))}
+html:not([lang=zh-CN]) .field .value{font-size:.88em;line-height:1.25;letter-spacing:-.02em}
+html:not([lang=zh-CN]) .notes{min-height:max(46px,2.7rem)}
+html:not([lang=zh-CN]) .line .label{font-size:.94em;line-height:1.25}
+html:not([lang=zh-CN]) .line:has(select[data-pref=lang]) .label{font-size:.87em}
+html:not([lang=zh-CN]) #modal :is(.pair,.single) button{font-size:.94em}
+html:not([lang=zh-CN]) .notes small,html:not([lang=zh-CN]) #reset{font-size:.79em}
+@container(max-width:15rem){
+ html:not([lang=zh-CN]) .options .field .value{font-size:.8em}
+ html:not([lang=zh-CN]) .line .label{font-size:.86em}
+ html:not([lang=zh-CN]) .line:has(select[data-pref=lang]) .label{font-size:.78em}
+ html:not([lang=zh-CN]) .notes{min-height:max(56px,3.6rem)}
+}
+@media(max-width:780px),(max-height:520px){
+ html:not([lang=zh-CN]) .ctrl{padding-inline:2px;gap:2px;flex-direction:column;font-size:clamp(11px,3.4vw,15px);line-height:1;min-height:44px}
+ html:not([lang=zh-CN]) .ctrl svg{width:1.3em;height:1.3em}
+ html:not([lang=zh-CN]) #levels,html:not([lang=zh-CN]) #levels span{font-size:clamp(12px,3.35vw,15px);gap:3px}
+}
+@media(max-height:520px) and (min-aspect-ratio:6/5){
+ html[lang=ja] #brand{font-size:min(6.1vw,11dvh)}
+ html[lang=en] #brand{font-size:min(6.7vw,12dvh)}
+ html:not([lang=zh-CN]) .ctrl{font-size:clamp(10px,1.75vw,13px);min-height:36px}
+ html:not([lang=zh-CN]) #tip{font-size:clamp(10px,1.72vw,14px)}
+ html:not([lang=zh-CN]) #ribbon b{font-size:14px}
+}
+html:not([lang=zh-CN]) #win-title{font-size:clamp(18px,5.2vw,23px);text-wrap:balance}
+html:not([lang=zh-CN]) #browse{font-size:clamp(17px,min(5.2vw,2.7dvh),26px);letter-spacing:0}
+html:not([lang=zh-CN]) #go{letter-spacing:0}
+html:not([lang=zh-CN]) #go small{padding-inline:8px}
+html[lang=en] .line:has([data-pref=lang]) .label{letter-spacing:-.035em}
+@media(max-width:360px){
+ html:not([lang=zh-CN]) #choices{width:74vw}
+ html:not([lang=zh-CN]) #total{padding:0 9px;font-size:12px}
+}
+@media(max-height:520px) and (min-aspect-ratio:6/5){
+ html:not([lang=zh-CN]) #go small{font-size:11px}
+}
+/* Keep the raised-button focus outline out of the scrollable box. */
+.bigPlay:focus-visible::before{inset:0 0 calc(0px - var(--depth));border:0;outline:2px solid #873494;outline-offset:3px}
+.options{grid-template-columns:minmax(0,1fr)}
+.options .line{min-width:0}
+@container(max-width:11.599rem){
+ html:not([lang=zh-CN]) .options .field{width:100%;min-width:0}
+}
 </style></head>
 <body class="lobby">
 <div id="scene"></div>
@@ -467,7 +535,6 @@ function scene(){
 }
 
 $('stickers').innerHTML=['star','heart','star'].map(x=>'<div class="deco">'+icon(x)+'</div>').join('');
-for(let [i,t] of Object.entries({levels:'选关',undo:'撤销',restart:'重来',rotate:'旋转',hint:'提示',dress:'',gear:''})) $(i).innerHTML=icon(i)+(t?'<span>'+t+'</span>':'');
 const palettes=[['#ffb4c2','#ff819d','#d65875'],['#abe8ff','#70c4fa','#4590ce'],['#ffe690','#ffc951','#df913b'],['#b5f1cc','#75dba8','#43ab88'],['#e2c6ff','#b998f5','#926dc9'],['#ffd09a','#ff986c','#dd7058'],['#99f5e8','#53d4d5','#359da6'],['#edee99','#b5db68','#82af48'],['#ffbdea','#ee83cc','#bf5aa0'],['#c2cdff','#8c9bf8','#6c72c1'],['#ffc8b2','#ff7c76','#df5654'],['#c9e7ab','#9bc593','#6e9767'],['#fbddbc','#d3987a','#aa694d'],['#91e4ed','#6191e1','#344ebc'],['#fce096','#eda04b','#c27320']];
 const textures=['','fleece','sweet','jelly','pudding','soda','pearl','cream','maple','ice','galaxy'];
 // One wash per piece. Use the piece's own bounds instead of a repeating texture.
@@ -663,7 +730,7 @@ function start(n,fresh=false){
  at=parts.map((p,i)=>opts[i][turn[i]].find(m=>m.id===run?.at?.[i])||null);
  stack=[];sel=-1;hint=null;
  if(at.every(Boolean)){if(legacy)return start(n,true);resetPositions()}
- $('ribbon').querySelector('b').textContent='第 '+String(n+1).padStart(2,'0')+' 关';
+ ribbonText();
  board.setAttribute('viewBox',grid.box(22));
  $('rotate').style.display=n>=10?'inline-flex':'none';
  refresh();remember()
@@ -682,7 +749,7 @@ function startingAngles(){
 function resetPositions(){at=parts.map(()=>null);turn=startingAngles()}
 function remember(){
  save.runs[lv]={legacy,turn:[...turn],at:at.map(x=>x?.id||null)};
- save.lv=lv;try{localStorage.setItem('mofu-v1',JSON.stringify(save))}catch{if(local){local=false;toast('浏览器禁止存储，本次进度仅在当前页面保留')}}
+ save.lv=lv;try{localStorage.setItem('mofu-v1',JSON.stringify(save))}catch{if(local){local=false;toast(t('浏览器禁止存储，本次进度仅在当前页面保留'))}}
 }
 function snapshot(){clue=null;stack.push([turn.slice(),at.slice()]);if(stack.length>100)stack.shift();hint=null}
 function refresh(pop=-1){
@@ -690,20 +757,20 @@ function refresh(pop=-1){
  skin=pref.skin||(1+Math.floor(lv/5));
  document.body.classList.toggle('quiet',!pref.motion);
  if(onHome())paintHome();
- $('mute').innerHTML=icon(pref.sound?'sound':'mute');$('mute').title=pref.sound?'关闭音效':'开启音效';
+ $('mute').innerHTML=icon(pref.sound?'sound':'mute');$('mute').title=pref.sound?t('关闭音效'):t('开启音效');
  $('mute').setAttribute('aria-pressed',String(pref.sound));
  $('undo').disabled=!stack.length;$('rotate').disabled=sel<0;
  $('progress').innerHTML=icon('piece')+at.filter(Boolean).length+' / '+pcount();
- $('tip').innerHTML=icon('hand')+(hint?(hint.remove?'点一下框出的拼块，先把它收回':'拖到虚线处，或轻点虚线放入'):sel!==-1?(lv<10?'轻点轮廓放下，再点拼块取消':'再点拼块旋转，轻点轮廓放下'):lv<10?'拖动拼块，拼出'+(legacy?oldLevels:levels)[lv][0]:'点两次旋转，拼出'+(legacy?oldLevels:levels)[lv][0]);
+ $('tip').innerHTML=icon('hand')+(hint?(hint.remove?t('点一下框出的拼块，先把它收回'):t('拖到虚线处，或轻点虚线放入')):sel!==-1?(lv<10?t('轻点轮廓放下，再点拼块取消'):t('再点拼块旋转，轻点轮廓放下')):lv<10?t('拖动拼块，拼出{0}',lvName(lv)):t('点两次旋转，拼出{0}',lvName(lv)));
  if(clue){
-  $('tip').textContent='星标格有 '+clue.count+' 种放法 · 再点提示看落点'
+  $('tip').textContent=t('星标格有 {0} 种放法 · 再点提示看落点',clue.count)
  }
  const mark=clue?g('translate('+clue.x+' '+clue.y+') scale(1.35)',vignette(6,0).replace('#fff6cc','#c77532'),'pointer-events="none"'):'';
  const p=hint?path(border(hint.m.c,9).d,hint.remove?'#ff4b6733':palettes[hint.i][1]+'77',hint.remove?'#c63243':palettes[hint.i][2],5,'stroke-dasharray="9 7" pointer-events="none"'):'';
  board.innerHTML=blank+at.map((m,i)=>m?g('',plush(m.c,i),'data-p="'+i+'" class="'+(pop===i?'stamp':'')+'"'):'').join('')+p+mark+'<g id="landing" pointer-events="none"></g>';
  tray.innerHTML=parts.map((p,i)=>{
   let c=p[turn[i]],v=bounds(c);
-  return '<button data-i="'+i+'" aria-label="拼块 '+(i+1)+'" aria-pressed="'+(i===sel)+'" class="slot '+(sel===i?'chosen':'')+'" '+(at[i]?'disabled':'')+'>'+(at[i]?icon('plain'):svg(v.box(20),plush(c,i)))+'</button>'
+  return '<button data-i="'+i+'" aria-label="'+t('拼块 {0}',i+1)+'" aria-pressed="'+(i===sel)+'" class="slot '+(sel===i?'chosen':'')+'" '+(at[i]?'disabled':'')+'>'+(at[i]?icon('plain'):svg(v.box(20),plush(c,i)))+'</button>'
  }).join('');
  layout()
 }
@@ -751,7 +818,7 @@ function begin(e){
  if(!node){
   if(board.contains(e.target)&&sel>=0){
    const m=find(sel,e.clientX,e.clientY,true);
-   if(m)place(sel,m);else toast(lv<10?'这里放不下，试试别处':'这里放不下，试试旋转拼块')
+   if(m)place(sel,m);else toast(lv<10?t('这里放不下，试试别处'):t('这里放不下，试试旋转拼块'))
   }
   return
  }
@@ -801,7 +868,7 @@ function end(e){
  if(active){
   if(m)place(i,m);
   else if(held&&e.clientY>=tray.getBoundingClientRect().top&&e.clientX>=tray.getBoundingClientRect().left&&e.clientX<=tray.getBoundingClientRect().right)take(i);
-  else{sound('turn');toast('对准空位，看到虚线再松手')}
+  else{sound('turn');toast(t('对准空位，看到虚线再松手'))}
  }else if(held)take(i);
  else select(i)
 }
@@ -850,6 +917,50 @@ $('hint').onclick=()=>{
 };
 
 
+const words={"绒绒拼图":["もふもふパズル","Mofu Puzzle"],"返回主页":["ホームに戻る","Back to home"],"主页":["ホーム","Home"],"音效":["効果音","Sound"],"装扮":["きせかえ","Style"],"设置":["設定","Settings"],"拼图轮廓":["パズルの枠","Puzzle outline"],"待拼的拼块":["手元のピース","Available pieces"],"选关":["ステージ","Levels"],"撤销":["戻す","Undo"],"重来":["リセット","Reset"],"旋转":["回転","Rotate"],"提示":["ヒント","Hint"],"第 {0} 关":["ステージ {0}","Level {0}"],"关卡横幅":["Lv. {0}","Level {0}"],"浏览器禁止存储，本次进度仅在当前页面保留":["保存できないため、このページを閉じると進み具合が失われます。","Saving is unavailable. Progress lasts until you leave this page."],"关闭音效":["効果音をオフにする","Mute sound"],"开启音效":["効果音をオンにする","Turn sound on"],"点一下框出的拼块，先把它收回":["囲まれたピースをタップして戻そう","Tap the outlined piece to take it back"],"拖到虚线处，或轻点虚线放入":["点線にドラッグするか、点線をタップ","Drag to the outline or tap it to place"],"轻点轮廓放下，再点拼块取消":["枠をタップで置く、ピースをタップで解除","Tap to place or tap the piece to cancel"],"再点拼块旋转，轻点轮廓放下":["もう一度タップで回転、枠をタップで置く","Tap again to rotate, tap the board to place"],"拖动拼块，拼出{0}":["ドラッグして「{0}」を作ろう","Drag pieces to make {0}"],"点两次旋转，拼出{0}":["ピースを2回タップで回転 · {0}","Tap twice to rotate · {0}"],"星标格有 {0} 种放法 · 再点提示看落点":["星のマスは{0}通り。もう一度ヒント！","★ {0} possible fits · Tap Hint again"],"拼块 {0}":["ピース {0}","Piece {0}"],"这里放不下，试试别处":["ここには置けないよ。別の場所を試そう","Try a different spot"],"这里放不下，试试旋转拼块":["ここには置けないよ。回転してみよう","Try rotating the piece"],"对准空位，看到虚线再松手":["点線が出たら指を離してね","Release when the outline appears"],"关闭":["閉じる","Close"],"选择关卡":["ステージ選択","Choose Level"],"已完成 {0} / 50":["クリア {0} / 50","Done {0} / 50"],"继续游戏":["つづきから","Continue"],"再玩一次":["もう一度","Play again"],"开始游戏":["はじめる","Play"],"第 {0} 章":["第{0}章","Chapter {0}"],"切换章节":["チャプターを選ぶ","Choose chapter"],"已完成":["クリア","Cleared"],"进行中":["挑戦中","Current"],"未解锁":["ロック中","Locked"],"我的装扮":["きせかえ","Style"],"游戏设置":["ゲーム設定","Settings"],"语言":["言語","Language"],"陪伴伙伴":["おともだち","Pals"],"背景":["背景","Scene"],"拼块材质":["素材","Finish"],"装扮好啦":["決定","Done"],"自动装扮每 5 关换材质，每 10 关换场景。":["自動では5面ごとに素材、10面ごとに背景が変わります。","Auto mode changes the finish every 5 levels and the scene every 10."],"游戏音效":["効果音","Sound effects"],"音量":["音量","Volume"],"动画效果":["アニメーション","Animations"],"辅助吸附":["吸着アシスト","Snap to grid"],"第 21 关起先给线索":["ステージ21から手がかりを先に表示","Clues first from level 21"],"拼合震动":["はめると振動","Vibrate on fit"],"玩法说明":["遊び方","How to play"],"进度已自动保存":["自動保存中","Autosaved"],"当前无法保存进度":["保存できません","Saving unavailable"],"清除游戏进度":["データを消す","Clear progress"],"怎么玩":["遊び方","How to play"],"把所有拼块放进轮廓，刚好拼满就过关。拖到虚线出现后松手，也可以先点一块，再点想放的位置。":["すべてのピースで枠を埋めたらクリア。ドラッグして点線が出たら指を離そう。ピースをタップしてから、置きたい場所をタップしてもOK。","Fill the outline with every piece. Drag a piece until the dashed outline appears, then release. You can also tap a piece and then tap where you want it to go."],"点棋盘上的拼块可以收回，拖动它可以换位置。第 11 关起，再点一次选中的拼块，或按「旋转」，顺时针转 60°。":["置いたピースはタップで手元に戻せます。ドラッグで移動もできます。ステージ11からは、選んだピースをもう一度タップするか「回転」を押すと、時計回りに60°回ります。","Tap a placed piece to pick it up or drag it to move it. From level 11, tap a selected piece again or press Rotate to turn it 60° clockwise."],"第 21 关起，点「提示」先标出放法较少的一格，同形摆法只算一次。再点显示建议，第三次执行。已经选好拼块时可以直接看摆法。":["ステージ21からは「ヒント」で置き方の少ないマスに星が付きます。同じ形の置き方は1通りと数えます。もう一度で置き方を表示し、3回目で実行します。ピースを選んでいるときは、すぐに置き方が表示されます。","From level 21, Hint first marks a cell with few possible fits. Identical shapes in the same spot count once. Tap again to see a move and a third time to make it. Select a piece first to skip the clue."],"点「重来」后也能撤销。":["「リセット」の後でも「戻す」で元に戻せます。","Undo works even after Reset."],"返回设置":["設定に戻る","Back to settings"],"清除全部进度？":["データを消す？","Clear progress?"],"会清空 50 关的通关记录和拼到一半的进度，保留装扮与设置。清除后无法恢复。":["全50ステージのクリア記録と途中のパズルを削除します。きせかえと設定は残ります。この操作は取り消せません。","This deletes completed and unfinished puzzles across all 50 levels. Your style and settings will stay. This cannot be undone."],"取消":["キャンセル","Cancel"],"确认清除":["消す","Delete"],"50 关全部拼好啦！":["全50ステージクリア！","All 50 levels complete!"],"{0}拼好啦！":["{0}完成！","{0} complete!"],"第 {0} 关完成 · 已收集 {1} / 50":["ステージ{0}クリア · {1} / 50","Level {0} cleared · {1} / 50"],"下一关开始，再点一次拼块就能旋转。":["次のステージからはピースをもう一度タップすると回転できます。","From the next level, tap a piece again to rotate it."],"回到选关":["ステージ選択","Levels"],"下一关":["次へ","Next level"],"继续第 {0} 关":["ステージ{0}へ","Level {0}"],"绒绒草甸":["もふもふ草原","Fluffy Meadow"],"果冻小镇":["ゼリーの町","Jelly Town"],"泡泡海湾":["あわあわ湾","Bubble Bay"],"枫糖森林":["メープルの森","Maple Forest"],"星光梦境":["星降る夢","Starlit Dreams"],"奶兔和小熊":["うさぎとくま","Bunny & Bear"],"橘猫和灰猫":["茶トラと灰猫","Two Cats"],"晴空草地":["青空の草原","Sunny Field"],"蜜桃夕阳":["桃色の夕暮れ","Peach Dusk"],"薰衣草夜":["紫の夜","Lilac Night"],"跟随章节":["章に合わせる","Auto"],"跟随关卡":["おまかせ","Auto"],"毛绒布偶":["ぬいぐるみ","Plush"],"条纹糖果":["しましま飴","Candy Stripe"],"果冻史莱姆":["ぷるぷるゼリー","Jelly Slime"],"奶油布丁":["プリン","Pudding"],"冰爽苏打":["ひんやりソーダ","Iced Soda"],"贝壳珍珠":["パール","Pearl"],"焦糖奶霜":["キャラメル","Caramel"],"枫糖琥珀":["メープル","Maple Amber"],"水晶冰糖":["氷砂糖","Rock Candy"],"星河软糖":["星空グミ","Star Gummy"],"奶油小猫":["クリームねこ","Cream Kitty"],"草莓心":["いちごハート","Berry Heart"],"布丁山":["プリン山","Pudding Hill"],"小鱼干":["にぼし","Tiny Fish"],"蝴蝶结":["リボン","Bow"],"折纸船":["紙の舟","Paper Boat"],"甜筒":["ソフトクリーム","Ice Cream"],"小王冠":["小さな王冠","Crown"],"长颈鹿":["キリン","Giraffe"],"小风筝":["たこ","Kite"],"糖果纸":["飴の包み紙","Candy Wrap"],"风车":["かざぐるま","Pinwheel"],"草莓挞":["いちごタルト","Berry Tart"],"小蘑菇":["きのこ","Mushroom"],"小鲸鱼":["くじら","Little Whale"],"小熊糖":["くまグミ","Gummy Bear"],"薄荷叶":["ミントの葉","Mint Leaf"],"糖果屋":["お菓子の家","Candy House"],"糖霜星":["砂糖の星","Sugar Star"],"纸飞机":["紙飛行機","Paper Plane"],"小螃蟹":["かに","Crab"],"果冻杯":["カップゼリー","Jelly Cup"],"水滴":["しずく","Raindrop"],"小恐龙":["恐竜","Dinosaur"],"海星":["ヒトデ","Starfish"],"小雨伞":["かさ","Umbrella"],"小兔子":["うさぎ","Bunny"],"软绵云":["ふわふわ雲","Soft Cloud"],"爱心信封":["ラブレター","Love Letter"],"深海贝壳":["深海の貝","Seashell"],"小鸭子":["あひる","Duckling"],"星月":["月と星","Moon & Star"],"小松树":["小さな松","Pine Tree"],"魔法帽":["魔法の帽子","Magic Hat"],"小松鼠":["りす","Squirrel"],"蝴蝶":["ちょうちょ","Butterfly"],"小狐狸":["きつね","Fox"],"纸鹤":["折り鶴","Paper Crane"],"铃铛":["鈴","Bell"],"冰晶":["氷の結晶","Ice Crystal"],"小火箭":["ロケット","Rocket"],"双子星":["ふたご星","Twin Stars"],"梦幻城堡":["夢のお城","Dream Castle"],"小天鹅":["白鳥の子","Baby Swan"],"绒绒花":["もふもふ花","Fluffy Bloom"],"雪团猫":["雪ねこ","Snow Kitty"],"小行星":["小惑星","Asteroid"],"幸运锦鲤":["幸運のこい","Lucky Koi"],"流星雨":["流星群","Star Shower"],"晚安小熊":["おやすみくま","Sleepy Bear"]};
+const langs=['zh','ja','en'],choices=['简体中文','日本語','English'];
+const urlLanguage=langs.indexOf(new URLSearchParams(location.search).get('lang'));
+if(urlLanguage>=0)pref.lang=urlLanguage;
+if(!Number.isInteger(pref.lang)||!langs[pref.lang])pref.lang=0;
+function t(key,...args){
+ const phrase=pref.lang?words[key]?.[pref.lang-1]??key:key;
+ return phrase.replace(/\{(\d+)\}/g,(_,i)=>String(args[i]))
+}
+function lvName(n){return t((save.runs[n]?.legacy?oldLevels:levels)[n][0])}
+function lvText(n){return t('第 {0} 关',n+1)}
+function ribbonText(){
+ const number=String(lv+1).padStart(2,'0');
+ $('ribbon').querySelector('b').textContent=t(pref.lang?'关卡横幅':'第 {0} 关',number)
+}
+function translateUI(){
+ document.documentElement.lang=['zh-CN','ja','en'][pref.lang];
+ document.title=t('绒绒拼图');
+ for(const [id,key] of Object.entries({backHome:'返回主页',mute:'音效',dress:'装扮',gear:'设置',foyer:'主页',brand:'绒绒拼图',board:'拼图轮廓',tray:'待拼的拼块'})){
+  $(id).setAttribute('aria-label',t(key));
+  if(id==='dress'||id==='gear')$(id).title=t(key)
+ }
+ for(const [id,key] of Object.entries({levels:'选关',undo:'撤销',restart:'重来',rotate:'旋转',hint:'提示',dress:'',gear:''})){
+  $(id).innerHTML=icon(id)+(key?'<span>'+t(key)+'</span>':'')
+ }
+ const title=[['绒','绒','拼','图'],['もふ','もふ','パズ','ル'],['Mo','fu','Puz','zle']][pref.lang];
+ $('brand').innerHTML=title.map(a=>'<span>'+a+'</span>').join('');
+ $('backHome').innerHTML=icon('house')+t('主页');
+ $('browse').innerHTML=icon('levels')+t('选择关卡');
+ $('notice').classList.remove('show');
+ if(lv!==undefined)ribbonText()
+}
+function switchLanguage(){
+ try{
+  const url=new URL(location.href);
+  if(url.searchParams.has('lang')){
+   url.searchParams.delete('lang');
+   history.replaceState(history.state,'',url.href)
+  }
+ }catch{}
+ translateUI();refresh();remember();
+ settings();modal.querySelector('[data-pref="lang"]').focus({preventScroll:true})
+}
+
 // Short noise bursts, filtered fabric rubs and damped, sliding bubble sounds.
 function sound(action){
  if(!pref.sound||!pref.volume)return;
@@ -877,7 +988,7 @@ function sound(action){
 function show(title,body){
  stopDrag();
  const close=svg('0 0 20 20',path('M5 5L15 15M5 15L15 5','none',ink,2.6));
- modal.innerHTML='<div class="modal-head"><h2 id="modal-title" autofocus tabindex="-1">'+title+'</h2><button class="close" aria-label="关闭">'+close+'</button></div><div class="modal-content">'+body+'</div>';
+ modal.innerHTML='<div class="modal-head"><h2 id="modal-title" autofocus tabindex="-1">'+title+'</h2><button class="close" aria-label="'+t('关闭')+'">'+close+'</button></div><div class="modal-content">'+body+'</div>';
  modal.querySelector('.close').onclick=()=>modal.close();
  if(!modal.open)modal.showModal();
  $('modal-title').focus({preventScroll:true})
@@ -909,18 +1020,16 @@ function enter(n){
  window.scrollTo(0,0);$('levels').focus({preventScroll:true});sound('pick')
 }
 function setupHome(){
- $('brand').innerHTML=[...'绒绒拼图'].map(t=>'<span>'+t+'</span>').join('');
- $('backHome').innerHTML=icon('house')+'主页';
+ translateUI();
  $('backHome').onclick=()=>home();
- $('browse').innerHTML=icon('levels')+'选择关卡';
  $('browse').onclick=()=>choose(Math.floor((frontier()<0?lv:frontier())/10));
  $('go').onclick=()=>enter(lv)
 }
 let homeArt='';
 function paintHome(){
  const total=save.solved.length,playing=at.some(Boolean)&&!at.every(Boolean);
- $('total').innerHTML=icon('piece')+'<span>已完成 '+total+' / 50</span>';
- $('go').innerHTML='<span>'+icon('play')+(playing||total&&total<50?'继续游戏':total===50?'再玩一次':'开始游戏')+'</span><small>第 '+(lv+1)+' 关 · '+(legacy?oldLevels:levels)[lv][0]+'</small>';
+ $('total').innerHTML=icon('piece')+'<span>'+t('已完成 {0} / 50',total)+'</span>';
+ $('go').innerHTML='<span>'+icon('play')+(playing||total&&total<50?t('继续游戏'):total===50?t('再玩一次'):t('开始游戏'))+'</span><small>'+lvText(lv)+' · '+lvName(lv)+'</small>';
  const id=pref.pair+'-'+skin;
  if(homeArt===id)return;
  homeArt=id;
@@ -949,16 +1058,16 @@ function choose(chapter=Math.floor(lv/10)){
  const sky=svg('0 0 420 95',path('M0 68Q84 31 191 78T420 47V100H0','var(--trim)')+
  path('M0 80Q85 58 163 86T420 68V98H0','#fff6')+
  [[22,28],[85,18],[320,35],[390,15],[372,74]].map(([x,y],j)=>g('translate('+x+' '+y+') scale(.45)',world?vignette(world,j):flower())).join(''),'class="mapSky" preserveAspectRatio="none"');
- const banner='<div class="mapBanner">'+sky+badge(chapter)+'<div><small>第 '+(chapter+1)+' 章　'+count+' / 10</small><strong>'+chapters[chapter]+'</strong></div>'+svg('0 0 200 248',pet(pref.pair*2+chapter%2))+'</div>';
- const tabs='<div class="worldTabs" role="group" aria-label="切换章节">'+series(5,k=>'<button data-ch="'+k+'" aria-label="'+chapters[k]+'，第 '+(10*k+1)+' 至 '+(10*k+10)+' 关" aria-pressed="'+(chapter===k)+'">'+badge(k)+'<span>'+(10*k+1)+'–'+(10*k+10)+'</span></button>')+'</div>';
+ const banner='<div class="mapBanner">'+sky+badge(chapter)+'<div><small>'+t('第 {0} 章',chapter+1)+' · '+count+' / 10</small><strong>'+t(chapters[chapter])+'</strong></div>'+svg('0 0 200 248',pet(pref.pair*2+chapter%2))+'</div>';
+ const tabs='<div class="worldTabs" role="group" aria-label="'+t('切换章节')+'">'+series(5,k=>'<button data-ch="'+k+'" aria-label="'+t(chapters[k])+', '+lvText(10*k)+'–'+(10*k+10)+'" aria-pressed="'+(chapter===k)+'">'+badge(k)+'<span>'+(10*k+1)+'–'+(10*k+10)+'</span></button>')+'</div>';
  const tiles='<div class="mapGrid">'+series(10,j=>{
   const n=range+j,done=save.solved.includes(n),state=done?'check':unlocked(n)?'active':'lock';
-  const name=(save.runs[n]?.legacy?oldLevels:levels)[n][0],status=done?'已完成':state==='active'?'进行中':'未解锁';
-  return '<button data-level="'+n+'" class="tile '+state+'" aria-label="第 '+(n+1)+' 关 '+name+'，'+status+'" '+(state==='lock'?'disabled':state==='active'?'aria-current="step"':'')+'><b>'+String(n+1).padStart(2,'0')+'</b><span>'+name+'</span>'+icon(state)+'</button>'
+  const name=lvName(n),status=done?t('已完成'):state==='active'?t('进行中'):t('未解锁');
+  return '<button data-level="'+n+'" class="tile '+state+'" aria-label="'+lvText(n)+' '+name+', '+status+'" '+(state==='lock'?'disabled':state==='active'?'aria-current="step"':'')+'><b>'+String(n+1).padStart(2,'0')+'</b><span>'+name+'</span>'+icon(state)+'</button>'
  })+'</div>';
- const legend='<div class="legend">'+['已完成','进行中','未解锁'].map((s,i)=>'<span>'+icon(['check','active','lock'][i])+s+'</span>').join('')+'</div>';
+ const legend='<div class="legend">'+[t('已完成'),t('进行中'),t('未解锁')].map((s,i)=>'<span>'+icon(['check','active','lock'][i])+s+'</span>').join('')+'</div>';
  const switching=modal.open&&modal.querySelector('.map');
- show('选择关卡','<div class="map zone'+chapter+'" style="'+['sheet','trim','tone','zenith','horizon','print'].map((k,i)=>'--'+k+':'+theme[i]).join(';')+'">'+banner+tabs+tiles+legend+'</div>');
+ show(t('选择关卡'),'<div class="map zone'+chapter+'" style="'+['sheet','trim','tone','zenith','horizon','print'].map((k,i)=>'--'+k+':'+theme[i]).join(';')+'">'+banner+tabs+tiles+legend+'</div>');
  modal.querySelectorAll('[data-ch]').forEach(b=>b.onclick=()=>{if(+b.dataset.ch!==chapter)choose(+b.dataset.ch)});
  modal.querySelectorAll('[data-level]:enabled').forEach(b=>b.onclick=()=>enter(+b.dataset.level));
  if(switching)modal.querySelector('[aria-pressed=true]').focus({preventScroll:true})
@@ -966,25 +1075,27 @@ function choose(chapter=Math.floor(lv/10)){
 function changed(){blank=cavity();refresh();remember();sound('pick')}
 function settings(dress=false){
  const vibrates='vibrate'in navigator;
- const rows=vibrates?6:5;
+ const rows=vibrates?7:6;
  const toggle=(k,t)=>'<div class="line"><span class="label">'+t+'</span><button aria-label="'+t+'" role="switch" class="switch" data-pref="'+k+'" aria-checked="'+pref[k]+'"><span class="track" aria-hidden="true"></span></button></div>';
  const arrow=svg('0 0 16 16',path('M3 6L8 11L13 6','none',ink,2.2));
  const list=(k,t,values)=>'<label class="line"><span class="label">'+t+'</span><span class="field"><span class="value" aria-hidden="true">'+values[pref[k]]+'</span>'+arrow+'<select aria-label="'+t+'" data-pref="'+k+'">'+values.map((s,j)=>'<option value="'+j+'" '+(pref[k]===j?'selected':'')+'>'+s+'</option>').join('')+'</select></span></label>';
  const portraits=()=>[0,1].map(i=>svg('0 0 200 250',pet(pref.pair*2+i))).join('');
- show(dress?'我的装扮':'游戏设置',dress?
+ show(dress?t('我的装扮'):t('游戏设置'),dress?
  '<div class="options outfit" style="--rows:'+rows+'"><div class="portrait">'+portraits()+'</div>'+
- list('pair','陪伴伙伴',['奶兔和小熊','橘猫和灰猫'])+list('scene','背景',['晴空草地','蜜桃夕阳','薰衣草夜','果冻小镇','泡泡海湾','枫糖森林','星光梦境','跟随章节'])+list('skin','拼块材质',['跟随关卡','毛绒布偶','条纹糖果','果冻史莱姆','奶油布丁','冰爽苏打','贝壳珍珠','焦糖奶霜','枫糖琥珀','水晶冰糖','星河软糖'])+'</div>'+
- '<div class="single">'+btn('ok','装扮好啦','primary')+'</div><div class="notes"><small>自动装扮每 5 关换材质，每 10 关换场景。</small></div>':
- '<div class="options" style="--rows:'+rows+'">'+toggle('sound','游戏音效')+'<label class="line"><span class="label">音量</span><span class="volume"><input aria-label="音量" id="vol" type="range" min="0" max="100" value="'+pref.volume+'"><span id="num">'+pref.volume+'%</span></span></label>'+
- toggle('motion','动画效果')+toggle('assist','辅助吸附')+toggle('clues','第 21 关起先给线索')+(vibrates?toggle('vibration','拼合震动'):'')+'</div>'+
- pairButtons(btn('guide','玩法说明'),btn('look','装扮','primary'))+'<div class="notes"><small>'+(local?'进度已自动保存':'当前无法保存进度')+'</small><button id="reset">清除游戏进度</button></div>');
+ list('pair',t('陪伴伙伴'),['奶兔和小熊','橘猫和灰猫'].map(k=>t(k)))+list('scene',t('背景'),['晴空草地','蜜桃夕阳','薰衣草夜','果冻小镇','泡泡海湾','枫糖森林','星光梦境','跟随章节'].map(k=>t(k)))+list('skin',t('拼块材质'),['跟随关卡','毛绒布偶','条纹糖果','果冻史莱姆','奶油布丁','冰爽苏打','贝壳珍珠','焦糖奶霜','枫糖琥珀','水晶冰糖','星河软糖'].map(k=>t(k)))+'</div>'+
+ '<div class="single">'+btn('ok',t('装扮好啦'),'primary')+'</div><div class="notes"><small>'+t('自动装扮每 5 关换材质，每 10 关换场景。')+'</small></div>':
+ '<div class="options" style="--rows:'+rows+'">'+list('lang',t('语言'),choices)+toggle('sound',t('游戏音效'))+'<label class="line"><span class="label">'+t('音量')+'</span><span class="volume"><input aria-label="'+t('音量')+'" id="vol" type="range" min="0" max="100" value="'+pref.volume+'"><span id="num">'+pref.volume+'%</span></span></label>'+
+ toggle('motion',t('动画效果'))+toggle('assist',t('辅助吸附'))+toggle('clues',t('第 21 关起先给线索'))+(vibrates?toggle('vibration',t('拼合震动')):'')+'</div>'+
+ pairButtons(btn('guide',t('玩法说明')),btn('look',t('装扮'),'primary'))+'<div class="notes"><small>'+(local?t('进度已自动保存'):t('当前无法保存进度'))+'</small><button id="reset">'+t('清除游戏进度')+'</button></div>');
  modal.querySelectorAll('[data-pref]').forEach(b=>{
   let k=b.dataset.pref;
   if(b.tagName==='SELECT')b.onchange=()=>{
    pref[k]=Number(b.value);
+   if(k==='lang'){switchLanguage();return}
    b.parentElement.querySelector('.value').textContent=b.selectedOptions[0].textContent;
    if(k==='pair')modal.querySelector('.portrait').innerHTML=portraits();
-   scene();changed()
+   if(k!=='skin')scene();
+   changed()
   };
   else b.onclick=()=>{pref[k]=!pref[k];b.setAttribute('aria-checked',String(pref[k]));changed()}
  });
@@ -993,10 +1104,11 @@ function settings(dress=false){
  $('vol').onchange=()=>sound('drop');
  $('look').onclick=()=>settings(true);
  $('guide').onclick=()=>{
-  show('怎么玩','<div style="text-align:left"><p>把所有拼块放进轮廓，刚好拼满就过关。拖到虚线出现后松手，也可以先点一块，再点想放的位置。</p><p>点棋盘上的拼块可以收回，拖动它可以换位置。第 11 关起，再点一次选中的拼块，或按「旋转」，顺时针转 60°。</p><p>第 21 关起，点「提示」先标出放法较少的一格，同形摆法只算一次。再点显示建议，再点一次执行。点「重来」后也能撤销。</p></div>'+btn('back','返回设置','primary'));$('back').onclick=()=>settings()
+  show(t('怎么玩'),'<div style="text-align:left">'+["把所有拼块放进轮廓，刚好拼满就过关。拖到虚线出现后松手，也可以先点一块，再点想放的位置。", "点棋盘上的拼块可以收回，拖动它可以换位置。第 11 关起，再点一次选中的拼块，或按「旋转」，顺时针转 60°。", "第 21 关起，点「提示」先标出放法较少的一格，同形摆法只算一次。再点显示建议，第三次执行。已经选好拼块时可以直接看摆法。", "点「重来」后也能撤销。"].map(k=>'<p>'+t(k)+'</p>').join('')+'</div>'+btn('back',t('返回设置'),'primary'));$('back').onclick=()=>settings()
+
  };
  $('reset').onclick=()=>{
-  show('清除全部进度？','<p>会清空 50 关的通关记录和拼到一半的进度，保留装扮与设置。清除后无法恢复。</p>'+pairButtons(btn('back','取消'),btn('yes','确认清除','primary')));
+  show(t('清除全部进度？'),'<p>'+t('会清空 50 关的通关记录和拼到一半的进度，保留装扮与设置。清除后无法恢复。')+'</p>'+pairButtons(btn('back',t('取消')),btn('yes',t('确认清除'),'primary')));
   $('back').onclick=()=>settings();$('yes').onclick=()=>{save.solved=[];save.runs={};modal.close();start(0,true);home()}
  }
 }
@@ -1004,7 +1116,7 @@ function celebrate(){
  if(!at.every(Boolean))return;
  if(modal.open)modal.close();
  let next=lv<49&&unlocked(lv+1)?lv+1:frontier();
- win.innerHTML='<h2 id="win-title" autofocus tabindex="-1">'+(save.solved.length===50?'50 关全部拼好啦！':(legacy?oldLevels:levels)[lv][0]+'拼好啦！')+'</h2>'+svg(grid.box(14),at.map((m,i)=>plush(m.c,i)).join(''),'id="album"')+'<div><small>第 '+(lv+1)+' 关完成 · 已收集 '+save.solved.length+' / 50</small></div><p>'+(lv===9?'下一关开始，再点一次拼块就能旋转。':'')+'</p>'+pairButtons(btn('again','再玩一次'),btn('next',next<0?'回到选关':next===lv+1?'下一关':'继续第 '+(next+1)+' 关','primary'))+'<button id="winHome">'+icon('house')+'返回主页</button>';
+ win.innerHTML='<h2 id="win-title" autofocus tabindex="-1">'+(save.solved.length===50?t('50 关全部拼好啦！'):t('{0}拼好啦！',lvName(lv)))+'</h2>'+svg(grid.box(14),at.map((m,i)=>plush(m.c,i)).join(''),'id="album"')+'<div><small>'+t('第 {0} 关完成 · 已收集 {1} / 50',lv+1,save.solved.length)+'</small></div><p>'+(lv===9?t('下一关开始，再点一次拼块就能旋转。'):'')+'</p>'+pairButtons(btn('again',t('再玩一次')),btn('next',next<0?t('回到选关'):next===lv+1?t('下一关'):t('继续第 {0} 关',next+1),'primary'))+'<button id="winHome">'+icon('house')+''+t('返回主页')+'</button>';
  $('winHome').onclick=()=>{win.close();home()};
  win.showModal();sound('win');
  if(pref.motion)for(let i=0;i<35;i++){
