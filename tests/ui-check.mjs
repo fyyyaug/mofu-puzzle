@@ -6,8 +6,51 @@ const html=readFileSync(new URL('../index.html',import.meta.url),'utf8')
  .replaceAll('localStorage.','testStore.')
  .replace("'vibrate'in navigator","window.testVibrate")
  .replace('<script>', '<script>const testStore={getItem(){return null},setItem(){}};')
+ .replace('navigator.vibrate?.(14)', 'void 0')
  .replace('function sound(action){','function sound(action){return;');
-const source=JSON.stringify(html).replaceAll('<','\\u003c');
+// This scenario uses only the isolated, in-memory save in the generated test page.
+function runGameTests(){
+ const assert=(ok,reason)=>{if(!ok)throw Error(reason)};
+ const map=(i)=>modal.querySelector('[data-level="'+i+'"]');
+ const openMap=()=>$('browse').click();
+ assert(onHome()&&frontier()===0&&lv===0,'first visit');
+ openMap();map(1).click();assert(modal.open&&onHome(),'locked tile');map(0).click();
+ enter(9);start(19);assert(lv===0,'direct locked entry');
+ place(0,opts[0][0][0]);const first=at[0].id;
+ $('backHome').click();$('go').click();
+ assert(at[0].id===first,'resume');
+ $('undo').click();assert(!at[0],'undo after returning');
+ pref.motion=false;
+ for(let i=0;i<50;i++){
+  assert(lv===i&&frontier()===i,'wrong level '+i);
+  const chapter=Math.floor(i/10);
+  assert(+document.body.dataset.scene===worlds[chapter],'chapter scene '+i);
+  assert(skin===1+Math.floor(i/5),'material '+i);
+  $('levels').click();
+  assert(map(i).classList.contains('active')&&!map(i).disabled,'current tile');
+  if(i%10)assert(map(i-1).classList.contains('check')&&!map(i-1).disabled,'cleared tile');
+  if(i%10<9)assert(map(i+1).classList.contains('lock')&&map(i+1).disabled,'future tile');
+  map(i).click();
+  for(let j=0;j<parts.length;j++){
+   turn[j]=0;place(j,opts[j][0][0])
+  }
+  clearTimeout(winTimer);celebrate();
+  assert(win.open&&save.solved.length===i+1,'win '+i);
+  if(i===0||i%10===9){
+   $('winHome').click();assert(onHome(),'win to home');
+   if(i<49){openMap();assert(!!map(i+1),'next chapter');map(i+1).click()}
+  }else $('next').click()
+ }
+ assert(frontier()===-1&&levels.every((_,i)=>unlocked(i)),'complete');
+ openMap();map(0).click();assert(lv===0&&!at.some(Boolean),'replay');
+ save.solved=[0,2,24];save.lv=30;save.runs[30]={at:['saved']};
+ assert(resume()===1&&unlocked(2)&&!unlocked(3)&&!unlocked(30),'old progress');
+ home();assert(save.runs[30].at[0]==='saved','locked save lost');
+ $('gear').click();$('reset').click();$('yes').click();
+ assert(onHome()&&lv===0&&frontier()===0&&!unlocked(1)&&!save.solved.length,'reset');
+}
+
+const source=JSON.stringify(html.replace('</script>', ';'+runGameTests.toString().replace('function runGameTests','window.runGameTests=function')+'</script>')).replaceAll('<','\\u003c');
 console.log(`<!doctype html><meta charset="utf-8"><title>绒绒拼图 · 布局检查</title>
 <style>body{font:16px system-ui;background:#dfe6ef}iframe{border:0}pre{white-space:pre-wrap}#sample{display:flex;gap:12px}#bench{position:absolute;left:-5000px}</style>
 <p id="summary">Checking…</p><pre></pre><div id="sample"></div><div id="bench"></div>
@@ -100,6 +143,38 @@ async function run(){
     context=[w,h,scale,vib].join('/');scenarios++;
     await new Promise(requestAnimationFrame);
     d.documentElement.style.fontSize=scale+'%';win.testVibrate=vib;
+    const foyer=find('#foyer'),go=find('#go'),browse=find('#browse');
+    fit(d.documentElement,'home');
+    near(x(go),x(browse),'home buttons X');near(box(go).width,box(browse).width,'home button width');
+    check(box(go).bottom+8<=box(browse).top,'home buttons overlap');
+    check(box(find('header')).bottom<=box(foyer).top+1,'header overlap');
+    check(box(find('#total')).right<=box(find('nav')).left,'progress overlap');
+    check(box(browse).bottom<=win.innerHeight+1,'browse offscreen');
+    near(y(find('#total')),y(find('#gear')),'header Y');
+    near(x(find('#friends')),x(find('#brand')),'title X');
+    if(!vib&&scale===100){
+     browse.click();
+     for(let k=0;k<5;k++){
+      find('[data-ch="'+k+'"]').click();
+      const tiles=all('.tile'),tabs=all('[data-ch]'),map=find('.map');
+      check(tiles.length===10&&tabs.length===5,'map length');
+      fit(find('.modal-content'),'map body');fit(map,'map');
+      near(x(map),x(find('.mapBanner strong')),'chapter heading X');
+      for(const [i,el] of tiles.entries()){
+       check(el.disabled===(k*10+i!==0),'lock');
+       near(y(el),y(tiles[2*Math.floor(i/2)]),'tile row');
+       near(x(el),x(tiles[i%2]),'tile column');
+       near(x(el),x(el.querySelector('span')),'tile label X');
+       for(const child of el.children)near(y(el),y(child),'tile content Y')
+       fit(el,'tile');fit(el.querySelector('span'),'tile name');
+       check(box(el).height>=44,'tile height')
+      }
+      for(const t of tabs){fit(t,'tab');check(box(t).width>=44&&box(t).height>=44,'tab target');near(x(t),x(t.querySelector('svg')),'tab X')}
+      find('.modal-content').scrollTop=0;
+     }
+     find('.close').click()
+    }
+    go.click();check(!d.body.classList.contains('lobby'),'enter game');
     const buttons=all('nav .round');
     fit(d.documentElement,'game');
     for(const button of all('#actions button:not([hidden])')){
@@ -111,7 +186,7 @@ async function run(){
      centered(el,el.querySelector('svg'));near(y(el),y(buttons[0]),'nav Y');
      near(box(el).height,box(el).width,'circle');check(box(el).height>=44,'small header control')
     }
-    check(box(find('h1')).right<=box(find('nav')).left,'title collision');
+    check(box(find('#backHome')).right<=box(find('nav')).left,'home button collision');
     find('#mute').click();centered(buttons[0],buttons[0].querySelector('svg'));find('#mute').click();
     const a=panel('dress',vib),b=panel('gear',vib);
     if(scale<=125)a.forEach((v,i)=>near(v,b[i],'panels '+i));
@@ -120,12 +195,16 @@ async function run(){
      if(group==='#gear')find('#guide').click();
      fit(find('.modal-content'),group);find('.close').click()
     }
+    find('#backHome').click();check(d.body.classList.contains('lobby'),'return home');
    }
   }
-  summary.textContent=JSON.stringify({scenarios,checks,errors:errors.length,worstIconOffset:worst});
+  context='progress';
+  const trial=await openGame(390,844);
+  trial.contentWindow.runGameTests();trial.remove();
+  summary.textContent=JSON.stringify({levelsPlayed:50,scenarios,checks,errors:errors.length,worstIconOffset:worst});
   report.textContent=[...new Set(errors.map(e=>e.split(' ').slice(1,3).join(' '))),...errors.slice(0,12)].join('\n');
   frame.remove();
-  for(const mode of ['dress','gear','home']){
+  for(const mode of ['home','browse','go']){
    const f=await openGame(390,780,true);
    if(mode!=='home')f.contentDocument.getElementById(mode).click()
   }
