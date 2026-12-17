@@ -9,7 +9,6 @@ body[data-scene="1"]{--sky:#ffb6be;--mist:#fff5db;--field:#ffce84;--leaf:#eba37d
 body[data-scene="2"]{--sky:#887bbf;--mist:#ebddff;--field:#b7afe8;--leaf:#8e93ce}
 button,input,select{font:inherit;color:inherit;cursor:pointer}
 button{position:relative;border:none;background:transparent;display:inline-flex;align-items:center;justify-content:center;gap:7px;padding:0;transition:transform .15s,filter .15s}
-select:focus-visible{outline:2px solid #9950b0;outline-offset:2px}
 button:focus-visible,dialog h2:focus{outline:none}
 /* Include the raised bottom edge in the keyboard focus contour. */
 button:focus-visible::before{content:"";pointer-events:none;position:absolute;inset:-5px -5px calc(-5px - var(--depth,0px));border:2px solid #9950b0;border-radius:inherit;z-index:1}
@@ -70,13 +69,7 @@ main:has(.multi) #stage{height:calc(45.5 * var(--t));min-height:232px}
 #stage .deco:nth-child(3){right:15%;bottom:24%;width:3.8%}
 dialog{padding:28px 26px 30px;border-radius:34px;border:3px solid #efc096;width:min(92vw,464px);max-height:88dvh;background:var(--paper);color:inherit;box-shadow:inset 0 0 0 5px white,0 6px #d88f65,0 16px 35px #63353140;text-align:center;overscroll-behavior:contain}
 dialog::backdrop{background:#4e3a5059;backdrop-filter:blur(5px)}
-h2{margin:0 0 20px;font-size:24px}.close{position:absolute;right:18px;top:18px;font-size:24px;border-radius:50%;width:36px;height:36px;background:#ffe5d5}
-.line{display:flex;align-items:center;justify-content:space-between;padding:11px 0;gap:10px}
-.line+.line{border-top:1.5px dashed #f3d4b9}
-.switch{height:27px;width:49px;border-radius:30px;background:#dac6b7;box-shadow:inset 0 2px 3px #57271224}
-.switch:after{content:'';background:#fff;width:21px;height:21px;border-radius:50%;transform:translateX(-11px);box-shadow:0 1px 2px #6b432f28}
-.switch[aria-checked=true]{background:#81cc99}.switch[aria-checked=true]:after{transform:translateX(11px)}
-input{accent-color:#fb8494;width:47%}select{background:#fff;border:2px solid #efcba5;border-radius:14px;padding:6px}
+h2{margin:0 0 20px;font-size:24px}
 .primary,.soft{border-radius:999px;padding:0 16px;height:46px;min-width:116px;margin:8px 0 0;white-space:nowrap}
 .primary{background:linear-gradient(#ffa3af,#fa7d95);border-color:#ec7385;box-shadow:inset 0 2px #ffcdd3,0 4px #d96076;color:white}
 .tiles{display:grid;grid-template-columns:repeat(5,1fr);gap:9px;margin:20px 0}
@@ -91,10 +84,7 @@ p{font-weight:550;line-height:1.7}small{font-size:14px;color:#9a6c55}
 #win{background:radial-gradient(#fffdf3,#fff4d9);padding:25px}
 .pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;width:min(100%,302px);margin:20px auto 4px}
 .pair button{margin:0;min-width:0;padding:0 4px}
-.line select{width:min(54%,174px);height:42px}
-#num{width:3.3em;text-align:right;font-variant-numeric:tabular-nums}
 #levels,#reset{border-radius:10px}
-#modal h2{line-height:36px;margin-top:-10px}
 #win p:empty{display:none}
 #win h2{margin:6px 0 14px;color:#e76f80}
 .bits{width:11px;height:17px;border-radius:4px;animation:rain 1.55s ease-in forwards;position:fixed;top:-30px;pointer-events:none}
@@ -183,6 +173,84 @@ body:is([data-scene="3"],[data-scene="4"],[data-scene="5"],[data-scene="6"]) .pa
 @keyframes bob{to{translate:0 -12px;rotate:4deg}}
 @media(max-aspect-ratio:6/5){#scene .floatArt{display:none}}
 @media(max-width:650px){.panel:before{border-radius:22px}#tray:before{border-radius:18px}}
+/* Top controls contain a single centred glyph, with no label gap. */
+nav{align-items:center}
+nav .round,.close{display:grid;place-items:center;gap:0;padding:0;flex:none;line-height:1;appearance:none;-webkit-appearance:none}
+nav .round{height:auto;min-width:44px;min-height:44px;aspect-ratio:1;position:relative}
+nav .round svg{width:1.44em;height:1.44em;grid-area:1/1}
+@media(max-width:360px){nav{gap:6px}h1{font-size:clamp(18px,6vw,21px)}}
+@media(max-height:520px) and (min-aspect-ratio:6/5){header{top:4px}}
+/* Both panels share the same header, edges, body height and action area. */
+#modal{
+ --pad:clamp(16px,5.6vw,26px);
+ --row:max(clamp(48px,6.75dvh,56px),calc(1.35rem + 20px));
+ --control:clamp(138px,43vw,182px);
+ padding:0;
+ width:min(94vw,464px);max-width:calc(100% - 18px);
+ max-height:min(94dvh,calc(100dvh - env(safe-area-inset-top) - env(safe-area-inset-bottom) - 22px));
+ overflow:hidden;
+ font-size:1rem;
+}
+#modal[open]{display:flex;flex-flow:column}
+.modal-head{flex:none;display:grid;grid-template-columns:44px minmax(0,1fr) 44px;align-items:center;gap:4px;padding:14px var(--pad) 8px}
+.modal-head h2{grid-column:2;grid-row:1;margin:0;font-size:1.4rem;line-height:1.3;text-wrap:balance;overflow-wrap:anywhere}
+.close{grid-area:1/3;width:44px;height:44px;border-radius:50%;background:#ffe6d8}
+.close svg{width:22px;height:22px}
+.modal-content{min-height:0;overflow:auto;overscroll-behavior:contain;scrollbar-width:thin;padding:6px var(--pad) 24px}
+.modal-content:has(.options){padding-bottom:14px}
+.options{display:grid;min-height:calc(6 * var(--row));grid-template-rows:repeat(var(--rows),1fr);align-content:center}
+.portrait{grid-row:1 / span calc(var(--rows) - 3);display:flex;justify-content:center;align-items:center;gap:16px}
+.portrait svg{width:min(38%,calc(1.82 * var(--row)));height:auto}
+.line{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;column-gap:8px;row-gap:4px;min-block-size:var(--row);padding:2px 0;position:relative;text-align:left;line-height:1.4}
+.line+.line:before{content:"";position:absolute;inset:0 0 auto;height:0;border-top:1px dashed #ebc6a7}
+.line .label{flex:1 1 auto;text-wrap:balance;min-width:0}
+.line .label,.field .value{overflow-wrap:anywhere}
+.line:has(.switch){flex-wrap:nowrap}
+.switch:focus-visible::before{inset:3px -4px;border-radius:20px}
+.switch{flex:0 0 52px;height:44px;margin-left:auto;display:grid;place-items:center;gap:0;border-radius:14px}
+.track{width:52px;height:30px;border-radius:16px;background:#d2bdaf;box-shadow:inset 0 2px 3px #57271226;display:flex;align-items:center;padding:3px}
+.track:after{content:"";height:24px;width:24px;background:white;border-radius:50%;box-shadow:0 1px 3px #57271240}
+.switch[aria-checked=true] .track{background:#72c995;justify-content:flex-end}
+.volume,.field{width:max(var(--control),calc(5em + 44px));max-width:100%;margin-left:auto;display:grid;align-items:center;position:relative;min-height:44px}
+.volume{grid-template-columns:minmax(0,1fr) 4.75ch;gap:10px;width:max(var(--control),calc(5ch + 96px))}
+#vol{width:100%;height:44px;margin:0;min-width:0;accent-color:#e97187}
+#num{font-variant-numeric:tabular-nums;text-align:right}
+.field{grid-template-columns:minmax(0,1fr) 16px;gap:6px;background:#fffefb;box-shadow:inset 0 0 0 2px #edc8a5;border-radius:14px;padding:8px 10px}
+.field .value{font-size:1rem;line-height:1.35}
+.field svg{width:16px;height:16px}
+.field select{margin:0;position:absolute;inset:0;width:100%;height:100%;min-width:0;opacity:0;font-size:max(16px,1rem);appearance:none;-webkit-appearance:none}
+.field:focus-within,#vol:focus-visible{outline:2px solid #9950b0;outline-offset:2px}
+.options+.pair,.options+.single{display:grid;gap:14px;margin:16px 0 0;width:100%}
+.single .primary{width:100%;margin:0}
+#modal .pair button,#modal .single button{height:auto;min-height:46px;padding:8px 5px;font-size:1rem;line-height:1.35;white-space:normal;text-wrap:balance}
+.notes{min-height:max(44px,2.6rem);margin:12px 0 0;display:flex;align-items:center;justify-content:center;gap:2px 12px;flex-wrap:wrap;line-height:1.45;text-wrap:balance}
+.notes small,#reset{font-size:.875rem;color:#91624c}
+#reset{min-height:44px;color:#a04f45}
+#modal #reset:focus-visible::before{inset:1px -4px}
+#modal .modal-content>p{margin:6px 0 12px}
+#modal .modal-content>p:first-child{margin-top:0}
+@media(max-height:530px){
+ .modal-head{padding-top:8px;padding-bottom:6px}
+ .modal-content{padding-top:4px}
+}
+@media(max-width:360px){.notes small,#reset{font-size:.8125rem}}
+.tabs button{min-height:44px}
+#modal .modal-content{scroll-padding-block:10px}
+.modal-content{scrollbar-gutter:stable both-edges;container-type:inline-size}
+@container (min-width:11.6rem){.line{flex-wrap:nowrap}.field{flex-shrink:0;max-width:calc(100% - 4em - 8px)}}
+@container (max-width:11.599rem){.line:has(.volume,.field){display:grid;grid-template-columns:100%}.field,.volume{width:100%}.options{grid-template-rows:none;grid-auto-rows:auto}.portrait{grid-row:auto}}
+
+@media(forced-colors:active){.field,.track{outline:1px solid ButtonText}.track:after{background:ButtonText}}
+.modal-head{overflow:hidden;scrollbar-gutter:stable both-edges;scrollbar-width:thin}
+@media(max-width:345px){#modal{--pad:13px;--row:max(48px,calc(2.8rem + 4px))}}
+@container (max-width:12.4rem){.notes{min-height:calc(1.45em + 46px)}}
+/* Keep controls within the usable width, including classic scrollbars. */
+#actions{max-width:98%}
+#notice{white-space:normal;max-width:92%;width:max-content;text-align:center}
+@media(max-width:650px) and (max-height:590px) and (orientation:portrait){
+ #game{min-height:556px;padding-block:max(8px,env(safe-area-inset-top)) max(10px,env(safe-area-inset-bottom))}
+ #stage{min-height:248px}
+}
 </style></head>
 <body>
 <div id="scene"></div>
@@ -210,7 +278,7 @@ body:is([data-scene="3"],[data-scene="4"],[data-scene="5"],[data-scene="6"]) .pa
 <div id="actions"><button class="ctrl" id="undo"></button><button class="ctrl" id="restart"></button><button class="ctrl" id="rotate"></button><button class="ctrl gold" id="hint"></button></div>
 </div>
 <svg id="float"></svg><div id="notice" role="status"></div>
-<dialog id="modal"></dialog><dialog id="win"></dialog>
+<dialog id="modal" aria-labelledby="modal-title"></dialog><dialog id="win" aria-labelledby="win-title"></dialog>
 <svg width="0" height="0" style="position:absolute;top:0" aria-hidden="true"><defs id="defs"></defs></svg>
 <script>
 'use strict';
@@ -319,7 +387,7 @@ function scene(){
 }
 $('brand').innerHTML=icon('paw')+'<div>绒绒<span>拼图</span></div>';
 $('stickers').innerHTML=['star','heart','star'].map(x=>'<div class="deco">'+icon(x)+'</div>').join('');
-for(let [i,t] of Object.entries({levels:'选关',undo:'撤销',restart:'重来',rotate:'旋转',hint:'提示',dress:'',gear:''})) $(i).innerHTML=icon(i)+'<span>'+t+'</span>';
+for(let [i,t] of Object.entries({levels:'选关',undo:'撤销',restart:'重来',rotate:'旋转',hint:'提示',dress:'',gear:''})) $(i).innerHTML=icon(i)+(t?'<span>'+t+'</span>':'');
 const palettes=[['#ffb4c2','#ff819d','#d65875'],['#abe8ff','#70c4fa','#4590ce'],['#ffe690','#ffc951','#df913b'],['#b5f1cc','#75dba8','#43ab88'],['#e2c6ff','#b998f5','#926dc9'],['#ffd09a','#ff986c','#dd7058'],['#99f5e8','#53d4d5','#359da6'],['#edee99','#b5db68','#82af48'],['#ffbdea','#ee83cc','#bf5aa0'],['#c2cdff','#8c9bf8','#6c72c1'],['#ffc8b2','#ff7c76','#df5654'],['#c9e7ab','#9bc593','#6e9767'],['#fbddbc','#d3987a','#aa694d'],['#91e4ed','#6191e1','#344ebc'],['#fce096','#eda04b','#c27320']];
 const textures=['','fleece','sweet','jelly','pudding','soda','pearl','waffle','maple','ice','galaxy'];
 function extraPaint(){
@@ -707,9 +775,12 @@ function sound(action){
  }catch{}
 }
 function show(title,body){
- stopDrag();modal.innerHTML='<button class="close" aria-label="关闭">'+svg('0 0 20 20',path('M5 5L15 15M5 15L15 5','none',ink,2.6),'width="20"')+'</button><h2 autofocus tabindex="-1">'+title+'</h2>'+body;
+ stopDrag();
+ const close=svg('0 0 20 20',path('M5 5L15 15M5 15L15 5','none',ink,2.6));
+ modal.innerHTML='<div class="modal-head"><h2 id="modal-title" autofocus tabindex="-1">'+title+'</h2><button class="close" aria-label="关闭">'+close+'</button></div><div class="modal-content">'+body+'</div>';
  modal.querySelector('.close').onclick=()=>modal.close();
- if(!modal.open)modal.showModal();modal.scrollTop=0
+ if(!modal.open)modal.showModal();
+ $('modal-title').focus({preventScroll:true})
 }
 const btn=(id,title,cl='soft')=>'<button class="'+cl+'" id="'+id+'">'+title+'</button>';
 const pairButtons=(left,right)=>'<div class="pair">'+left+right+'</div>';
@@ -724,18 +795,27 @@ function choose(chapter=Math.floor(lv/10)){
 }
 function changed(){blank=cavity();refresh();remember();sound('pick')}
 function settings(dress=false){
- const toggle=(k,t)=>'<div class="line">'+t+'<button aria-label="'+t+'" role="switch" class="switch" data-pref="'+k+'" aria-checked="'+pref[k]+'"></button></div>';
- const list=(k,t,values)=>'<label class="line">'+t+'<select data-pref="'+k+'">'+values.map((s,j)=>'<option value="'+j+'" '+(pref[k]===j?'selected':'')+'>'+s+'</option>').join('')+'</select></label>';
+ const vibrates='vibrate'in navigator;
+ const rows=vibrates?6:5;
+ const toggle=(k,t)=>'<div class="line"><span class="label">'+t+'</span><button aria-label="'+t+'" role="switch" class="switch" data-pref="'+k+'" aria-checked="'+pref[k]+'"><span class="track" aria-hidden="true"></span></button></div>';
+ const arrow=svg('0 0 16 16',path('M3 6L8 11L13 6','none',ink,2.2));
+ const list=(k,t,values)=>'<label class="line"><span class="label">'+t+'</span><span class="field"><span class="value" aria-hidden="true">'+values[pref[k]]+'</span>'+arrow+'<select aria-label="'+t+'" data-pref="'+k+'">'+values.map((s,j)=>'<option value="'+j+'" '+(pref[k]===j?'selected':'')+'>'+s+'</option>').join('')+'</select></span></label>';
+ const portraits=()=>[0,1].map(i=>svg('0 0 200 250',pet(pref.pair*2+i))).join('');
  show(dress?'我的装扮':'游戏设置',dress?
- '<div style="display:flex;justify-content:center;gap:10px">'+[0,1].map(i=>svg('0 0 200 250',pet(pref.pair*2+i),'width="90"')).join('')+'</div>'+
- list('pair','陪伴伙伴',['奶兔和小熊','橘猫和灰猫'])+list('scene','背景',['晴空草地','蜜桃夕阳','薰衣草夜','果冻小镇','泡泡海湾','枫糖森林','星光梦境','跟随章节'])+list('skin','拼块材质',['跟随关卡','毛绒布偶','条纹糖果','果冻史莱姆','奶油布丁','气泡苏打','贝壳珍珠','焦糖华夫','琥珀枫叶','水晶冰糖','星河软糖'])+
- '<p><small>自动装扮每 5 关换材质，每 10 关换场景。</small></p>'+btn('ok','装扮好啦','primary'):
- toggle('sound','游戏音效')+'<label class="line">音量 <input id="vol" type="range" min="0" max="100" value="'+pref.volume+'"><span id="num">'+pref.volume+'%</span></label>'+
- toggle('motion','动画效果')+toggle('assist','辅助吸附')+toggle('clues','第 21 关起先给线索')+('vibrate'in navigator?toggle('vibration','拼合震动'):'')+
- '<p><small>'+(local?'进度自动保存在当前浏览器':'当前无法保存进度')+'</small></p>'+pairButtons(btn('guide','玩法说明'),btn('look','装扮','primary'))+'<div style="margin-top:22px"><button id="reset" style="font-size:14px;color:#ac685b">清除游戏进度</button></div>');
+ '<div class="options outfit" style="--rows:'+rows+'"><div class="portrait">'+portraits()+'</div>'+
+ list('pair','陪伴伙伴',['奶兔和小熊','橘猫和灰猫'])+list('scene','背景',['晴空草地','蜜桃夕阳','薰衣草夜','果冻小镇','泡泡海湾','枫糖森林','星光梦境','跟随章节'])+list('skin','拼块材质',['跟随关卡','毛绒布偶','条纹糖果','果冻史莱姆','奶油布丁','气泡苏打','贝壳珍珠','焦糖华夫','琥珀枫叶','水晶冰糖','星河软糖'])+'</div>'+
+ '<div class="single">'+btn('ok','装扮好啦','primary')+'</div><div class="notes"><small>自动装扮每 5 关换材质，每 10 关换场景。</small></div>':
+ '<div class="options" style="--rows:'+rows+'">'+toggle('sound','游戏音效')+'<label class="line"><span class="label">音量</span><span class="volume"><input aria-label="音量" id="vol" type="range" min="0" max="100" value="'+pref.volume+'"><span id="num">'+pref.volume+'%</span></span></label>'+
+ toggle('motion','动画效果')+toggle('assist','辅助吸附')+toggle('clues','第 21 关起先给线索')+(vibrates?toggle('vibration','拼合震动'):'')+'</div>'+
+ pairButtons(btn('guide','玩法说明'),btn('look','装扮','primary'))+'<div class="notes"><small>'+(local?'进度已自动保存':'当前无法保存进度')+'</small><button id="reset">清除游戏进度</button></div>');
  modal.querySelectorAll('[data-pref]').forEach(b=>{
   let k=b.dataset.pref;
-  if(b.tagName==='SELECT')b.onchange=()=>{pref[k]=+b.value;scene();changed();if(k==='pair')settings(true)};
+  if(b.tagName==='SELECT')b.onchange=()=>{
+   pref[k]=Number(b.value);
+   b.parentElement.querySelector('.value').textContent=b.selectedOptions[0].textContent;
+   if(k==='pair')modal.querySelector('.portrait').innerHTML=portraits();
+   scene();changed()
+  };
   else b.onclick=()=>{pref[k]=!pref[k];b.setAttribute('aria-checked',String(pref[k]));changed()}
  });
  if(dress){$('ok').onclick=()=>modal.close();return}
@@ -754,7 +834,7 @@ function celebrate(){
  if(!at.every(Boolean))return;
  if(modal.open)modal.close();
  let next=lv<49?lv+1:levels.findIndex((_,i)=>!save.solved.includes(i));
- win.innerHTML='<h2 autofocus tabindex="-1">'+(save.solved.length===50?'50 关全部拼好啦！':(legacy?oldLevels:levels)[lv][0]+'拼好啦！')+'</h2>'+svg(grid.box(14),at.map((m,i)=>plush(m.c,i)).join(''),'id="album"')+'<div><small>第 '+(lv+1)+' 关完成 · 已收集 '+save.solved.length+' / 50</small></div><p>'+(lv===9?'下一关开始，再点一次拼块就能旋转。':'')+'</p>'+pairButtons(btn('again','再玩一次'),btn('next',next<0?'回到选关':lv<49?'下一关':'继续第 '+(next+1)+' 关','primary'));
+ win.innerHTML='<h2 id="win-title" autofocus tabindex="-1">'+(save.solved.length===50?'50 关全部拼好啦！':(legacy?oldLevels:levels)[lv][0]+'拼好啦！')+'</h2>'+svg(grid.box(14),at.map((m,i)=>plush(m.c,i)).join(''),'id="album"')+'<div><small>第 '+(lv+1)+' 关完成 · 已收集 '+save.solved.length+' / 50</small></div><p>'+(lv===9?'下一关开始，再点一次拼块就能旋转。':'')+'</p>'+pairButtons(btn('again','再玩一次'),btn('next',next<0?'回到选关':lv<49?'下一关':'继续第 '+(next+1)+' 关','primary'));
  win.showModal();sound('win');
  if(pref.motion)for(let i=0;i<35;i++){
   const b=document.createElement('i');b.className='bits';b.style.cssText='left:'+Math.random()*100+'vw;background:'+palettes[i%12][1]+';animation-delay:'+Math.random()*.5+'s';win.appendChild(b);setTimeout(()=>b.remove(),2250)
