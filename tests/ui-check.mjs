@@ -1,0 +1,133 @@
+// Run with: node tests/ui-check.mjs > /tmp/mofu-ui.html
+// Open the generated file in a browser. It uses an isolated copy of the game
+// with no access to the player's saves, audio or vibration.
+import {readFileSync} from 'node:fs';
+const html=readFileSync(new URL('../index.html',import.meta.url),'utf8')
+ .replaceAll('localStorage.','testStore.')
+ .replace("'vibrate'in navigator","window.testVibrate")
+ .replace('<script>', '<script>const testStore={getItem(){return null},setItem(){}};')
+ .replace('function sound(action){','function sound(action){return;');
+const source=JSON.stringify(html).replaceAll('<','\\u003c');
+console.log(`<!doctype html><meta charset="utf-8"><title>绒绒拼图 · 布局检查</title>
+<style>body{font:16px system-ui;background:#dfe6ef}iframe{border:0}pre{white-space:pre-wrap}#sample{display:flex;gap:12px}#bench{position:absolute;left:-5000px}</style>
+<p id="summary">Checking…</p><pre></pre><div id="sample"></div><div id="bench"></div>
+<script>const source=${source};(${run.toString()})();</script>`);
+async function run(){
+ const sizes=[[320,568],[360,640],[375,667],[390,844],[393,852],[430,932],[768,1024],[1024,768],[1366,900],[568,320],[844,390],[932,430]];
+ const errors=[],report=document.querySelector('pre'),summary=document.querySelector('#summary');
+ let checks=0,scenarios=0,context='',worst=0;
+ function check(ok,label){checks++;if(!ok)errors.push(context+' '+label)}
+ function near(a,b,label){check(Math.abs(a-b)<.55,label+' '+a+' vs '+b)}
+ const box=e=>e.getBoundingClientRect(),x=e=>box(e).left+box(e).width/2,y=e=>box(e).top+box(e).height/2;
+ async function openGame(w,h,sample=false){
+  const f=document.createElement('iframe');
+  f.width=w;f.height=h;
+  const ready=new Promise(resolve=>f.onload=resolve);
+  f.srcdoc=source;
+  document.querySelector(sample?'#sample':'#bench').append(f);
+  await ready;await f.contentDocument.fonts.ready;
+  return f
+ }
+ try{
+  const frame=await openGame(390,844),d=frame.contentDocument,win=frame.contentWindow;
+  const find=s=>d.querySelector(s),all=s=>Array.from(d.querySelectorAll(s));
+  function fit(el,name){check(el.scrollWidth<=el.clientWidth+1,name+' horizontal overflow')}
+  function centered(el,child){
+   worst=Math.max(worst,Math.abs(x(el)-x(child)),Math.abs(y(el)-y(child)));
+   near(x(el),x(child),el.id+' icon X');near(y(el),y(child),el.id+' icon Y')
+  }
+  function panel(id,vib){
+   find("#"+id).focus();
+   find('#'+id).click();
+   const modal=find('#modal'),heading=find('.modal-head h2'),close=find('.close'),body=find('.modal-content');
+   check(d.activeElement===heading,'heading focus');
+   const lines=all('.line');
+   check(lines.length===(id==='dress'?3:vib?6:5),'row count');
+   check(modal.open,id+' open');fit(body,id);fit(modal,id);
+   near(x(modal),x(heading),id+' heading');near(y(heading),y(close),'close Y');centered(close,close.querySelector('svg'));
+   check(box(heading).right<=box(close).left,'heading overlaps close');
+   check(box(modal).top>=0&&box(modal).bottom<=win.innerHeight,'panel clipped');
+   near(x(modal),x(body),'content centre');
+   const area=box(find('.options')),foot=box(find('.pair,.single'));
+   near(box(close).right,area.right,'close and fields right');
+   near(foot.left,area.left,'actions left');near(foot.right,area.right,'actions right');
+   for(const row of all('.line')){
+    fit(row,'row');
+    const label=row.querySelector('.label'),field=row.lastElementChild;
+    near(box(label).left,area.left,'label left');near(box(field).right,area.right,'field right');
+    if(box(label).bottom>box(field).top){
+     near(y(label),y(field),'label / control Y');
+     check(box(label).right<=box(field).left,'label collision')
+    }
+    if(field.classList.contains('field')){
+     const a=field.querySelector('select');
+     for(let j=0;j<a.options.length;j++){
+      a.selectedIndex=j;a.dispatchEvent(new win.Event('change'));
+      const t=field.querySelector('.value');fit(t,'choice');near(y(t),y(field.querySelector('svg')),'select arrow');
+      check(t.textContent===a.options[j].textContent,'stale choice');
+      check(box(t).right<box(field.querySelector('svg')).left,'overlap')
+     }
+     const top=body.scrollTop;
+     a.focus({preventScroll:true});
+     a.selectedIndex=0;a.dispatchEvent(new win.Event('change'));check(d.activeElement===a&&body.scrollTop===top,'lost selection focus')
+    }
+    if(field.classList.contains('switch')){
+     const track=field.querySelector('.track');centered(field,track);
+     const before=field.getAttribute('aria-checked');field.click();
+     check(field.getAttribute('aria-checked')!==before,'toggle');centered(field,track);field.click()
+    }
+   }
+   for(const e of all('#modal button,#modal select,#modal input')){
+    fit(e,'control');check(box(e).height>=43.5&&box(e).width>=43.5,'small control '+(e.id||e.className))
+   }
+   if(id==='gear'){
+    for(const v of [0,9,56,100]){
+     const el=find('#vol');el.value=v;el.dispatchEvent(new win.Event('input'));
+     const val=find('#num');fit(val,'volume');near(y(el),y(val),'volume Y');near(box(val).right,area.right,'percent right')
+    }
+    const a=box(find('#guide')),b=box(find('#look'));
+    near(a.width,b.width,'action widths');near(a.height,b.height,'action heights')
+   }
+   const r=[box(modal).width,box(modal).top,y(heading),box(close).right,foot.top,...lines.slice(-3).map(y)];
+   body.scrollTop=body.scrollHeight;
+   check(box(find('.notes')).bottom<=box(body).bottom+1,'unreachable footer');
+   close.click();check(!modal.open,'close');check(d.activeElement===find('#'+id),'focus return');return r
+  }
+  for(const [w,h] of sizes){
+   frame.width=w;frame.height=h;
+   await new Promise(requestAnimationFrame);
+   for(const scale of [100,125,200])for(const vib of [false,true]){
+    context=[w,h,scale,vib].join('/');scenarios++;
+    await new Promise(requestAnimationFrame);
+    d.documentElement.style.fontSize=scale+'%';win.testVibrate=vib;
+    const buttons=all('nav .round');
+    fit(d.documentElement,'game');
+    for(const button of all('#actions button:not([hidden])')){
+     if(box(button).width)fit(button,'action '+button.id)
+    }
+    check(box(find('#actions')).bottom<=box(find('#game')).bottom+1,'actions clipped');
+    check(box(find('nav')).bottom<=box(find('#stage')).top||box(find('nav')).left>box(find('#stage')).right,'controls overlap board');
+    for(const el of buttons){
+     centered(el,el.querySelector('svg'));near(y(el),y(buttons[0]),'nav Y');
+     near(box(el).height,box(el).width,'circle');check(box(el).height>=44,'small header control')
+    }
+    check(box(find('h1')).right<=box(find('nav')).left,'title collision');
+    find('#mute').click();centered(buttons[0],buttons[0].querySelector('svg'));find('#mute').click();
+    const a=panel('dress',vib),b=panel('gear',vib);
+    if(scale<=125)a.forEach((v,i)=>near(v,b[i],'panels '+i));
+    for(const group of ['#levels','#gear']){
+     find(group).click();
+     if(group==='#gear')find('#guide').click();
+     fit(find('.modal-content'),group);find('.close').click()
+    }
+   }
+  }
+  summary.textContent=JSON.stringify({scenarios,checks,errors:errors.length,worstIconOffset:worst});
+  report.textContent=[...new Set(errors.map(e=>e.split(' ').slice(1,3).join(' '))),...errors.slice(0,12)].join('\n');
+  frame.remove();
+  for(const mode of ['dress','gear','home']){
+   const f=await openGame(390,780,true);
+   if(mode!=='home')f.contentDocument.getElementById(mode).click()
+  }
+ }catch(e){summary.textContent='Error '+context+' '+e.message;report.textContent=e.stack}
+}
